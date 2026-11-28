@@ -18,7 +18,7 @@ public class LlaveAdministracionTests
     public const string OtraEmpresa = "com_0a1b2c3d4e5f60718293a4b5c6d7e8f9";
 
     private const string Compania = "{\"id\":\"com_3f0c9a1e5b2d4c7f8a6e1d2c3b4a5f60\",\"object\":\"company\",\"nit\":\"900373427\",\"check_digit\":\"6\",\"name\":\"DISTRIBUIDORA LOS ANDES SAS\",\"trade_name\":null,\"status\":\"enabled\",\"onboarding\":{\"step\":\"done\",\"stop_reason\":null},\"emission_environment\":\"live\",\"created_at\":\"2026-11-01T10:00:00-05:00\",\"enabled_at\":\"2026-11-02T10:00:00-05:00\",\"onboarding_url\":\"https://app.trevol.si/empresas/3f0c9a1e-5b2d-4c7f-8a6e-1d2c3b4a5f60\",\"api_keys\":{\"active_test\":1,\"active_live\":0}}";
-    private const string InfoLlave = "{\"object\":\"account_key_info\",\"account\":{\"id\":\"acct_7d2e4b6a1c3f4e8d9b0a2c4e6f8a1b3d\"},\"key\":{\"id\":\"akey_9c1e3a5b7d2f4c6e8a0b1d3f5a7c9e2b\",\"object\":\"account_key\",\"prefix\":\"tva_test_c4c4c\",\"environment\":\"test\",\"permissions\":[\"companies:read\",\"documents:write\"],\"allowed_ips\":[],\"api_version\":\"2026-11-18\",\"scope\":{\"type\":\"all\",\"companies\":[]}}}";
+    private const string InfoLlave = "{\"object\":\"account_key_info\",\"account\":{\"id\":\"acct_7d2e4b6a1c3f4e8d9b0a2c4e6f8a1b3d\"},\"key\":{\"id\":\"akey_9c1e3a5b7d2f4c6e8a0b1d3f5a7c9e2b\",\"object\":\"account_key\",\"prefix\":\"tva_test_c4c4c\",\"environment\":\"test\",\"permissions\":[\"companies:read\",\"documents:write\"],\"allowed_ips\":[],\"api_version\":\"2026-11-28\",\"scope\":{\"type\":\"all\",\"companies\":[]}}}";
 
     private static string ListaCompanias(bool hayMas, string? siguiente, params string[] ids) =>
         "{\"object\":\"list\",\"has_more\":" + (hayMas ? "true" : "false") + ",\"next_cursor\":" + (siguiente == null ? "null" : $"\"{siguiente}\"") +
@@ -137,7 +137,7 @@ public class LlaveAdministracionTests
         Assert.Equal("Bearer " + AdminTest, c["Authorization"]);
         Assert.Equal(Empresa, c["Trevol-Company"]);
         Assert.Equal("test", c["Trevol-Environment"]);
-        Assert.Equal("2026-11-18", c["Trevol-Version"]);
+        Assert.Equal("2026-11-28", c["Trevol-Version"]);
 
         var l = new Banco(AdminLive, o => o.Company = Empresa, Banco.Json(200, Banco.Documento));
         await l.Trevol.Invoices.RetrieveInvoiceAsync(Banco.IdDoc);

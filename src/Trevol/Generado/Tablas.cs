@@ -6,8 +6,8 @@ namespace Trevol.Generado
 {
     public static class Tablas
     {
-        public const string Version = "0.6.0";
-        public const string ApiVersion = "2026-11-18";
+        public const string Version = "0.7.0";
+        public const string ApiVersion = "2026-11-28";
 
         /// <summary>Una operación de la API. Reintento: «seguro» (GET, preview, PATCH y todo POST/PUT con Idempotency-Key que no devuelva un secreto una sola vez) o «solo_429». Binario: «pdf», «xml», «zip», «csv» (los reportes: CSV o Excel), «png» (el logo de la empresa) o null.</summary>
         public sealed class Operacion

@@ -10,7 +10,7 @@ RADIAN ante la DIAN (Colombia). Documentación: <https://platform.trevol.si/docs
 > environment, `tvl_live_` = production; account keys `tva_test_`/`tva_live_` too, with `Company`/`WithCompany` for per-company calls), pinned `Trevol-Version`, Standard Webhooks signature verification, cursor pagination with
 > `IAsyncEnumerable<T>` and PDF/XML/ZIP downloads. Docs are in Spanish like the API.
 
-**Versión 0.6.0** — API `2026-11-18`. Licencia MIT.
+**Versión 0.7.0** — API `2026-11-28`. Licencia MIT.
 
 ## Instalación
 
@@ -127,10 +127,11 @@ por llamada: el `HttpClient` interno no tiene `Timeout`. Para cancelar toda la l
 
 ### La versión de la API
 
-El SDK fija `Trevol-Version: 2026-11-18` en cada petición. **Ojo:** una llave de una versión anterior que empiece a usar este SDK
-pasa a `2026-11-18` (el encabezado manda): un `422 validation_error` trae todos los problemas de los datos juntos en `errors`, no solo el
+El SDK fija `Trevol-Version: 2026-11-28` en cada petición. **Ojo:** una llave de una versión anterior que empiece a usar este SDK
+pasa a `2026-11-28` (el encabezado manda): una nota crédito o débito sin `payment` sobre una factura de Trevol toma el pago de
+esa factura (antes, contado); un `422 validation_error` trae todos los problemas de los datos juntos en `errors`, no solo el
 primero, y si la llave estaba en `2026-10-21`, recibe `202 processing` donde antes recibía `503`. Si todavía no quieres ese cambio, fija
-la versión que usabas: `new TrevolClient(llave, new TrevolClientOptions { ApiVersion = "2026-10-22" })`. Más en <https://platform.trevol.si/docs/versiones>.
+la versión que usabas: `new TrevolClient(llave, new TrevolClientOptions { ApiVersion = "2026-11-18" })`. Más en <https://platform.trevol.si/docs/versiones>.
 
 ### Excepciones tipadas
 
@@ -182,7 +183,7 @@ Cada operación tiene `…WithHttpInfoAsync` que devuelve `ApiResponse<T>` con `
 ```csharp
 new TrevolClient(llave, new TrevolClientOptions
 {
-    ApiVersion = "2026-11-18",               // Trevol-Version en cada petición
+    ApiVersion = "2026-11-28",               // Trevol-Version en cada petición
     MaxRetries = 2,                          // 0 los apaga
     Timeout = TimeSpan.FromSeconds(65),      // por intento
     MaxRetryAfter = TimeSpan.FromSeconds(60),
