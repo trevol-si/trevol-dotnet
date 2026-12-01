@@ -52,6 +52,8 @@ namespace Trevol
         private static readonly string[] EnCurso = { "request_in_progress", "previous_event_pending" };
         private const string Problema = "application/problem+json";
         private static readonly Regex ClaveValida = new Regex("^[!-~]{1,255}$", RegexOptions.CultureInvariant);
+        /// <summary>El prefijo de la Idempotency-Key que genera el SDK (la de la persona nunca se toca).</summary>
+        internal const string PrefijoClave = "trevol-sdk:";
 
         /// <summary>La espera propia antes del intento siguiente: 0,5 · 2^(intento−1), con tope de 8 s, por un factor al azar en [0,75; 1].</summary>
         public static double EsperaPropia(int intento, double azar) => Math.Min(0.5 * Math.Pow(2, intento - 1), 8.0) * (0.75 + 0.25 * azar);
@@ -185,7 +187,9 @@ namespace Trevol
                 }
                 else
                 {
-                    clave = _uuid();
+                    // La automática lleva el prefijo `trevol-sdk:`: el servidor, al verlo en la creación de un documento con `external_id`, usa el
+                    // `external_id` como clave, y así un reintento después de reiniciar el proceso (otra clave automática) repite el mismo documento en vez de un 409.
+                    clave = PrefijoClave + _uuid();
                 }
             }
             // El cuerpo (StringContent) se vuelve a leer en cada intento; se copia para no depender de que se haya descartado.

@@ -61,7 +61,8 @@ namespace Trevol.Generado.Model
         /// <param name="concept">Concepto de la nota (tabla 16.2.4): 1 a 5..</param>
         /// <param name="description">description.</param>
         /// <param name="supportDocument">supportDocument.</param>
-        public SupportDocumentAdjustment(string id = default, string varObject = default, string varEnvironment = default, bool simulated = default, string status = default, string number = default, string prefix = default, string externalId = default, string origin = default, string qr = default, DateTimeOffset? issuedAt = default, List<SupportAdjustmentItem> items = default, Payment payment = default, SupportCurrency currency = default, DocumentTotals totals = default, DianResult dian = default, SupportDocumentDelivery delivery = default, DateTimeOffset createdAt = default, DateTimeOffset? updatedAt = default, string cuds = default, Seller seller = default, List<string> notes = default, References references = default, List<AllowanceCharge> allowanceCharges = default, string concept = default, string description = default, SupportDocumentReference supportDocument = default)
+        /// <param name="fileUrls">La URL de cada archivo (la misma ruta &#x60;GET …/{id}/{archivo}&#x60;, con tu llave), o &#x60;null&#x60; mientras la DIAN no lo valida..</param>
+        public SupportDocumentAdjustment(string id = default, string varObject = default, string varEnvironment = default, bool simulated = default, string status = default, string number = default, string prefix = default, string externalId = default, string origin = default, string qr = default, DateTimeOffset? issuedAt = default, List<SupportAdjustmentItem> items = default, Payment payment = default, SupportCurrency currency = default, DocumentTotals totals = default, DianResult dian = default, SupportDocumentDelivery delivery = default, DateTimeOffset createdAt = default, DateTimeOffset? updatedAt = default, string cuds = default, Seller seller = default, List<string> notes = default, References references = default, List<AllowanceCharge> allowanceCharges = default, string concept = default, string description = default, SupportDocumentReference supportDocument = default, SupportDocumentFileUrls fileUrls = default)
         {
             this.Id = id;
             this.Object = varObject;
@@ -90,6 +91,7 @@ namespace Trevol.Generado.Model
             this.Concept = concept;
             this.Description = description;
             this.SupportDocument = supportDocument;
+            this.FileUrls = fileUrls;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -266,6 +268,13 @@ namespace Trevol.Generado.Model
         public SupportDocumentReference SupportDocument { get; set; }
 
         /// <summary>
+        /// La URL de cada archivo (la misma ruta &#x60;GET …/{id}/{archivo}&#x60;, con tu llave), o &#x60;null&#x60; mientras la DIAN no lo valida.
+        /// </summary>
+        /// <value>La URL de cada archivo (la misma ruta &#x60;GET …/{id}/{archivo}&#x60;, con tu llave), o &#x60;null&#x60; mientras la DIAN no lo valida.</value>
+        [DataMember(Name = "file_urls", EmitDefaultValue = false)]
+        public SupportDocumentFileUrls FileUrls { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -306,6 +315,7 @@ namespace Trevol.Generado.Model
             sb.Append("  Concept: ").Append(Concept).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  SupportDocument: ").Append(SupportDocument).Append("\n");
+            sb.Append("  FileUrls: ").Append(FileUrls).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

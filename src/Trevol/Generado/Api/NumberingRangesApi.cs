@@ -35,7 +35,7 @@ namespace Trevol.Generado.Api
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="numberingAssociationInput"> (optional)</param>
         /// <returns>NumberingAssociation</returns>
         NumberingAssociation AssociateNumberingRange(string id, string? idempotencyKey = default, NumberingAssociationInput? numberingAssociationInput = default);
@@ -48,7 +48,7 @@ namespace Trevol.Generado.Api
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="numberingAssociationInput"> (optional)</param>
         /// <returns>ApiResponse of NumberingAssociation</returns>
         ApiResponse<NumberingAssociation> AssociateNumberingRangeWithHttpInfo(string id, string? idempotencyKey = default, NumberingAssociationInput? numberingAssociationInput = default);
@@ -138,7 +138,7 @@ namespace Trevol.Generado.Api
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="numberingAssociationInput"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of NumberingAssociation</returns>
@@ -152,7 +152,7 @@ namespace Trevol.Generado.Api
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="numberingAssociationInput"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (NumberingAssociation)</returns>
@@ -450,7 +450,7 @@ namespace Trevol.Generado.Api
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="numberingAssociationInput"> (optional)</param>
         /// <returns>NumberingAssociation</returns>
         public NumberingAssociation AssociateNumberingRange(string id, string? idempotencyKey = default, NumberingAssociationInput? numberingAssociationInput = default)
@@ -464,7 +464,7 @@ namespace Trevol.Generado.Api
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="numberingAssociationInput"> (optional)</param>
         /// <returns>ApiResponse of NumberingAssociation</returns>
         public Trevol.Generado.Client.ApiResponse<NumberingAssociation> AssociateNumberingRangeWithHttpInfo(string id, string? idempotencyKey = default, NumberingAssociationInput? numberingAssociationInput = default)
@@ -522,7 +522,7 @@ namespace Trevol.Generado.Api
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="numberingAssociationInput"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of NumberingAssociation</returns>
@@ -537,7 +537,7 @@ namespace Trevol.Generado.Api
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="numberingAssociationInput"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (NumberingAssociation)</returns>

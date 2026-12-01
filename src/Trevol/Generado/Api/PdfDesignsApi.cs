@@ -56,7 +56,7 @@ namespace Trevol.Generado.Api
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pdfDesignInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>PdfDesign</returns>
         PdfDesign CreatePdfDesign(PdfDesignInput pdfDesignInput, string? idempotencyKey = default);
 
@@ -68,7 +68,7 @@ namespace Trevol.Generado.Api
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pdfDesignInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>ApiResponse of PdfDesign</returns>
         ApiResponse<PdfDesign> CreatePdfDesignWithHttpInfo(PdfDesignInput pdfDesignInput, string? idempotencyKey = default);
         /// <summary>
@@ -177,7 +177,7 @@ namespace Trevol.Generado.Api
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pdfDesignInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of PdfDesign</returns>
         System.Threading.Tasks.Task<PdfDesign> CreatePdfDesignAsync(PdfDesignInput pdfDesignInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -190,7 +190,7 @@ namespace Trevol.Generado.Api
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pdfDesignInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PdfDesign)</returns>
         System.Threading.Tasks.Task<ApiResponse<PdfDesign>> CreatePdfDesignWithHttpInfoAsync(PdfDesignInput pdfDesignInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -616,7 +616,7 @@ namespace Trevol.Generado.Api
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pdfDesignInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>PdfDesign</returns>
         public PdfDesign CreatePdfDesign(PdfDesignInput pdfDesignInput, string? idempotencyKey = default)
         {
@@ -629,7 +629,7 @@ namespace Trevol.Generado.Api
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pdfDesignInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>ApiResponse of PdfDesign</returns>
         public Trevol.Generado.Client.ApiResponse<PdfDesign> CreatePdfDesignWithHttpInfo(PdfDesignInput pdfDesignInput, string? idempotencyKey = default)
         {
@@ -685,7 +685,7 @@ namespace Trevol.Generado.Api
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pdfDesignInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of PdfDesign</returns>
         public async System.Threading.Tasks.Task<PdfDesign> CreatePdfDesignAsync(PdfDesignInput pdfDesignInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
@@ -699,7 +699,7 @@ namespace Trevol.Generado.Api
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pdfDesignInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PdfDesign)</returns>
         public async System.Threading.Tasks.Task<Trevol.Generado.Client.ApiResponse<PdfDesign>> CreatePdfDesignWithHttpInfoAsync(PdfDesignInput pdfDesignInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)

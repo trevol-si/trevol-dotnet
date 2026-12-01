@@ -65,7 +65,8 @@ namespace Trevol.Generado.Model
         /// <param name="equivalentDocument">equivalentDocument.</param>
         /// <param name="pdfDesignId">El que pidió el documento, o null..</param>
         /// <param name="pdfDesign">El diseño fijado al emitir; null mientras está pendiente..</param>
-        public EquivalentDocumentAdjustment(string id = default, string varObject = default, string varEnvironment = default, string status = default, string number = default, string prefix = default, string externalId = default, string origin = default, string cude = default, string qr = default, DateTimeOffset? issuedAt = default, Customer customer = default, List<EquivalentAdjustmentItem> items = default, Payment payment = default, DocumentTotals totals = default, DianResult dian = default, Delivery delivery = default, DateTimeOffset createdAt = default, DateTimeOffset? updatedAt = default, List<string> notes = default, Period period = default, References references = default, List<AllowanceCharge> allowanceCharges = default, List<Prepayment> prepayments = default, Object rounding = default, string noteType = default, string concept = default, string description = default, EquivalentDocumentReference equivalentDocument = default, string pdfDesignId = default, PdfDesignApplied pdfDesign = default)
+        /// <param name="fileUrls">La URL de cada archivo (la misma ruta &#x60;GET …/{id}/{archivo}&#x60;, con tu llave), o &#x60;null&#x60; mientras la DIAN no lo valida..</param>
+        public EquivalentDocumentAdjustment(string id = default, string varObject = default, string varEnvironment = default, string status = default, string number = default, string prefix = default, string externalId = default, string origin = default, string cude = default, string qr = default, DateTimeOffset? issuedAt = default, Customer customer = default, List<EquivalentAdjustmentItem> items = default, Payment payment = default, DocumentTotals totals = default, DianResult dian = default, Delivery delivery = default, DateTimeOffset createdAt = default, DateTimeOffset? updatedAt = default, List<string> notes = default, Period period = default, References references = default, List<AllowanceCharge> allowanceCharges = default, List<Prepayment> prepayments = default, Object rounding = default, string noteType = default, string concept = default, string description = default, EquivalentDocumentReference equivalentDocument = default, string pdfDesignId = default, PdfDesignApplied pdfDesign = default, DocumentFileUrls fileUrls = default)
         {
             this.Id = id;
             this.Object = varObject;
@@ -98,6 +99,7 @@ namespace Trevol.Generado.Model
             this.EquivalentDocument = equivalentDocument;
             this.PdfDesignId = pdfDesignId;
             this.PdfDesign = pdfDesign;
+            this.FileUrls = fileUrls;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -300,6 +302,13 @@ namespace Trevol.Generado.Model
         public PdfDesignApplied PdfDesign { get; set; }
 
         /// <summary>
+        /// La URL de cada archivo (la misma ruta &#x60;GET …/{id}/{archivo}&#x60;, con tu llave), o &#x60;null&#x60; mientras la DIAN no lo valida.
+        /// </summary>
+        /// <value>La URL de cada archivo (la misma ruta &#x60;GET …/{id}/{archivo}&#x60;, con tu llave), o &#x60;null&#x60; mientras la DIAN no lo valida.</value>
+        [DataMember(Name = "file_urls", EmitDefaultValue = false)]
+        public DocumentFileUrls FileUrls { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -344,6 +353,7 @@ namespace Trevol.Generado.Model
             sb.Append("  EquivalentDocument: ").Append(EquivalentDocument).Append("\n");
             sb.Append("  PdfDesignId: ").Append(PdfDesignId).Append("\n");
             sb.Append("  PdfDesign: ").Append(PdfDesign).Append("\n");
+            sb.Append("  FileUrls: ").Append(FileUrls).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

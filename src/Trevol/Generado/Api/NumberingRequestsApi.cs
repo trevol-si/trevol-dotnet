@@ -56,7 +56,7 @@ namespace Trevol.Generado.Api
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="numberingRequestInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>NumberingRequest</returns>
         NumberingRequest CreateNumberingRequest(NumberingRequestInput numberingRequestInput, string? idempotencyKey = default);
 
@@ -68,7 +68,7 @@ namespace Trevol.Generado.Api
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="numberingRequestInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>ApiResponse of NumberingRequest</returns>
         ApiResponse<NumberingRequest> CreateNumberingRequestWithHttpInfo(NumberingRequestInput numberingRequestInput, string? idempotencyKey = default);
         /// <summary>
@@ -199,7 +199,7 @@ namespace Trevol.Generado.Api
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="numberingRequestInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of NumberingRequest</returns>
         System.Threading.Tasks.Task<NumberingRequest> CreateNumberingRequestAsync(NumberingRequestInput numberingRequestInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -212,7 +212,7 @@ namespace Trevol.Generado.Api
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="numberingRequestInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (NumberingRequest)</returns>
         System.Threading.Tasks.Task<ApiResponse<NumberingRequest>> CreateNumberingRequestWithHttpInfoAsync(NumberingRequestInput numberingRequestInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -659,7 +659,7 @@ namespace Trevol.Generado.Api
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="numberingRequestInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>NumberingRequest</returns>
         public NumberingRequest CreateNumberingRequest(NumberingRequestInput numberingRequestInput, string? idempotencyKey = default)
         {
@@ -672,7 +672,7 @@ namespace Trevol.Generado.Api
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="numberingRequestInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>ApiResponse of NumberingRequest</returns>
         public Trevol.Generado.Client.ApiResponse<NumberingRequest> CreateNumberingRequestWithHttpInfo(NumberingRequestInput numberingRequestInput, string? idempotencyKey = default)
         {
@@ -728,7 +728,7 @@ namespace Trevol.Generado.Api
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="numberingRequestInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of NumberingRequest</returns>
         public async System.Threading.Tasks.Task<NumberingRequest> CreateNumberingRequestAsync(NumberingRequestInput numberingRequestInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
@@ -742,7 +742,7 @@ namespace Trevol.Generado.Api
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="numberingRequestInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (NumberingRequest)</returns>
         public async System.Threading.Tasks.Task<Trevol.Generado.Client.ApiResponse<NumberingRequest>> CreateNumberingRequestWithHttpInfoAsync(NumberingRequestInput numberingRequestInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)

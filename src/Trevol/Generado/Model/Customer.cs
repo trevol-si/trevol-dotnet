@@ -93,7 +93,7 @@ namespace Trevol.Generado.Model
         /// </summary>
         /// <param name="id">Facturar con un cliente del catálogo: &#x60;{\&quot;id\&quot;: \&quot;cus_…\&quot;}&#x60; y, si quieres, &#x60;email&#x60; (el correo de ESTA factura). Con &#x60;id&#x60; no se mandan los demás datos ni &#x60;final_consumer&#x60;; el cliente sale del catálogo (activo, de la empresa y del ambiente de la llave). Lo que la petición no trae de &#x60;payment&#x60; sale de sus condiciones (&#x60;defaults&#x60;: forma de pago y plazo, medio de pago), y su correo si no mandas &#x60;email&#x60;; lo que mandas siempre gana. Si junto al &#x60;id&#x60; va el cliente completo (&#x60;document_type&#x60;, &#x60;document_number&#x60; y &#x60;name&#x60;, como en las respuestas), se usa ese y el &#x60;id&#x60; se ignora..</param>
         /// <param name="finalConsumer">finalConsumer.</param>
-        /// <param name="documentType">Tipo de documento (tabla 13.2.1 de la DIAN): 13 CC, 31 NIT, 22 CE, 41 PA….</param>
+        /// <param name="documentType">Tipo de documento (tabla 13.2.1 de la DIAN): 13 CC, 31 NIT, 22 CE, 41 PA… También su nombre: &#x60;rc&#x60; (11), &#x60;ti&#x60; (12), &#x60;cc&#x60; (13), &#x60;te&#x60; (21), &#x60;ce&#x60; (22), &#x60;nit&#x60; (31), &#x60;passport&#x60; (41), &#x60;foreign_id&#x60; (42), &#x60;pep&#x60; (47), &#x60;ppt&#x60; (48), &#x60;foreign_nit&#x60; (50), &#x60;nuip&#x60; (91)..</param>
         /// <param name="documentNumber">Sin DV ni puntos; el DV lo calcula Trevol..</param>
         /// <param name="checkDigit">Opcional: si viene, tiene que ser el DV del NIT..</param>
         /// <param name="name">name.</param>
@@ -148,9 +148,9 @@ namespace Trevol.Generado.Model
         public bool FinalConsumer { get; set; }
 
         /// <summary>
-        /// Tipo de documento (tabla 13.2.1 de la DIAN): 13 CC, 31 NIT, 22 CE, 41 PA…
+        /// Tipo de documento (tabla 13.2.1 de la DIAN): 13 CC, 31 NIT, 22 CE, 41 PA… También su nombre: &#x60;rc&#x60; (11), &#x60;ti&#x60; (12), &#x60;cc&#x60; (13), &#x60;te&#x60; (21), &#x60;ce&#x60; (22), &#x60;nit&#x60; (31), &#x60;passport&#x60; (41), &#x60;foreign_id&#x60; (42), &#x60;pep&#x60; (47), &#x60;ppt&#x60; (48), &#x60;foreign_nit&#x60; (50), &#x60;nuip&#x60; (91).
         /// </summary>
-        /// <value>Tipo de documento (tabla 13.2.1 de la DIAN): 13 CC, 31 NIT, 22 CE, 41 PA…</value>
+        /// <value>Tipo de documento (tabla 13.2.1 de la DIAN): 13 CC, 31 NIT, 22 CE, 41 PA… También su nombre: &#x60;rc&#x60; (11), &#x60;ti&#x60; (12), &#x60;cc&#x60; (13), &#x60;te&#x60; (21), &#x60;ce&#x60; (22), &#x60;nit&#x60; (31), &#x60;passport&#x60; (41), &#x60;foreign_id&#x60; (42), &#x60;pep&#x60; (47), &#x60;ppt&#x60; (48), &#x60;foreign_nit&#x60; (50), &#x60;nuip&#x60; (91).</value>
         [DataMember(Name = "document_type", EmitDefaultValue = false)]
         public string DocumentType { get; set; }
 

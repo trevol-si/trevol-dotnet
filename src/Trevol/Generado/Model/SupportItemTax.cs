@@ -42,7 +42,7 @@ namespace Trevol.Generado.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SupportItemTax" /> class.
         /// </summary>
-        /// <param name="code">Código (texto). (required).</param>
+        /// <param name="code">Código (texto). También su nombre: &#x60;iva&#x60; (01), &#x60;ic&#x60; (02), &#x60;ica&#x60; (03), &#x60;inc&#x60; (04), &#x60;inc_bolsas&#x60; (22), &#x60;ibua&#x60; (34), &#x60;icui&#x60; (35). (required).</param>
         /// <param name="rate">Tarifa en % (ICA y ReteICA: por mil)..</param>
         /// <param name="excluded">excluded.</param>
         public SupportItemTax(string code = default, string rate = default, bool excluded = default)
@@ -59,9 +59,9 @@ namespace Trevol.Generado.Model
         }
 
         /// <summary>
-        /// Código (texto).
+        /// Código (texto). También su nombre: &#x60;iva&#x60; (01), &#x60;ic&#x60; (02), &#x60;ica&#x60; (03), &#x60;inc&#x60; (04), &#x60;inc_bolsas&#x60; (22), &#x60;ibua&#x60; (34), &#x60;icui&#x60; (35).
         /// </summary>
-        /// <value>Código (texto).</value>
+        /// <value>Código (texto). También su nombre: &#x60;iva&#x60; (01), &#x60;ic&#x60; (02), &#x60;ica&#x60; (03), &#x60;inc&#x60; (04), &#x60;inc_bolsas&#x60; (22), &#x60;ibua&#x60; (34), &#x60;icui&#x60; (35).</value>
         [DataMember(Name = "code", IsRequired = true, EmitDefaultValue = true)]
         public string Code { get; set; }
 

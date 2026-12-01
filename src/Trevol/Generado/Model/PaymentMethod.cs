@@ -42,7 +42,7 @@ namespace Trevol.Generado.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PaymentMethod" /> class.
         /// </summary>
-        /// <param name="code">Código (texto). (required).</param>
+        /// <param name="code">Código (texto). También su nombre: &#x60;undefined&#x60; (1), &#x60;cash&#x60; (10), &#x60;check&#x60; (20), &#x60;bank_deposit&#x60; (42), &#x60;transfer&#x60; (47), &#x60;credit_card&#x60; (48), &#x60;debit_card&#x60; (49), &#x60;digital_wallet&#x60; (98), &#x60;other&#x60; (ZZZ). (required).</param>
         /// <param name="reference">reference.</param>
         public PaymentMethod(string code = default, string reference = default)
         {
@@ -57,9 +57,9 @@ namespace Trevol.Generado.Model
         }
 
         /// <summary>
-        /// Código (texto).
+        /// Código (texto). También su nombre: &#x60;undefined&#x60; (1), &#x60;cash&#x60; (10), &#x60;check&#x60; (20), &#x60;bank_deposit&#x60; (42), &#x60;transfer&#x60; (47), &#x60;credit_card&#x60; (48), &#x60;debit_card&#x60; (49), &#x60;digital_wallet&#x60; (98), &#x60;other&#x60; (ZZZ).
         /// </summary>
-        /// <value>Código (texto).</value>
+        /// <value>Código (texto). También su nombre: &#x60;undefined&#x60; (1), &#x60;cash&#x60; (10), &#x60;check&#x60; (20), &#x60;bank_deposit&#x60; (42), &#x60;transfer&#x60; (47), &#x60;credit_card&#x60; (48), &#x60;debit_card&#x60; (49), &#x60;digital_wallet&#x60; (98), &#x60;other&#x60; (ZZZ).</value>
         [DataMember(Name = "code", IsRequired = true, EmitDefaultValue = true)]
         public string Code { get; set; }
 

@@ -33,7 +33,7 @@ namespace Trevol.Generado.Api
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
         /// <param name="invoiceInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>Document</returns>
         Document CorrectInvoice(string id, InvoiceInput invoiceInput, string? idempotencyKey = default);
 
@@ -46,18 +46,18 @@ namespace Trevol.Generado.Api
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
         /// <param name="invoiceInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>ApiResponse of Document</returns>
         ApiResponse<Document> CorrectInvoiceWithHttpInfo(string id, InvoiceInput invoiceInput, string? idempotencyKey = default);
         /// <summary>
         /// Emitir una factura
         /// </summary>
         /// <remarks>
-        /// Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. Pide &#x60;Idempotency-Key&#x60;: repetir la misma devuelve lo mismo sin enviar nada.
+        /// Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. **Reintentos:** manda tu &#x60;external_id&#x60;; repetir el pedido con el mismo &#x60;external_id&#x60; y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, &#x60;409 external_id_in_use&#x60;). &#x60;Idempotency-Key&#x60; es opcional.
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>Document</returns>
         Document CreateInvoice(InvoiceInput invoiceInput, string? idempotencyKey = default);
 
@@ -65,13 +65,63 @@ namespace Trevol.Generado.Api
         /// Emitir una factura
         /// </summary>
         /// <remarks>
-        /// Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. Pide &#x60;Idempotency-Key&#x60;: repetir la misma devuelve lo mismo sin enviar nada.
+        /// Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. **Reintentos:** manda tu &#x60;external_id&#x60;; repetir el pedido con el mismo &#x60;external_id&#x60; y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, &#x60;409 external_id_in_use&#x60;). &#x60;Idempotency-Key&#x60; es opcional.
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>ApiResponse of Document</returns>
         ApiResponse<Document> CreateInvoiceWithHttpInfo(InvoiceInput invoiceInput, string? idempotencyKey = default);
+        /// <summary>
+        /// Devolver parte de una factura (nota crédito)
+        /// </summary>
+        /// <remarks>
+        /// Arma la nota crédito desde la factura validada: el cliente, la referencia y el pago salen de ella. Manda las líneas que se devuelven (&#x60;lines&#x60;, con la cantidad si es parcial) o tus propias &#x60;items&#x60;; sin ninguno, toda la factura. Responde como &#x60;POST /v1/credit_notes&#x60; (es esa operación). 409 &#x60;invalid_state&#x60; si la factura no está &#x60;accepted&#x60;; 422 si la nota pasa del saldo de la factura.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id de la factura (&#x60;inv_…&#x60;).</param>
+        /// <param name="invoiceCreditNoteInput"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <returns>Document</returns>
+        Document CreateInvoiceCreditNote(string id, InvoiceCreditNoteInput invoiceCreditNoteInput, string? idempotencyKey = default);
+
+        /// <summary>
+        /// Devolver parte de una factura (nota crédito)
+        /// </summary>
+        /// <remarks>
+        /// Arma la nota crédito desde la factura validada: el cliente, la referencia y el pago salen de ella. Manda las líneas que se devuelven (&#x60;lines&#x60;, con la cantidad si es parcial) o tus propias &#x60;items&#x60;; sin ninguno, toda la factura. Responde como &#x60;POST /v1/credit_notes&#x60; (es esa operación). 409 &#x60;invalid_state&#x60; si la factura no está &#x60;accepted&#x60;; 422 si la nota pasa del saldo de la factura.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id de la factura (&#x60;inv_…&#x60;).</param>
+        /// <param name="invoiceCreditNoteInput"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <returns>ApiResponse of Document</returns>
+        ApiResponse<Document> CreateInvoiceCreditNoteWithHttpInfo(string id, InvoiceCreditNoteInput invoiceCreditNoteInput, string? idempotencyKey = default);
+        /// <summary>
+        /// Enviar la aceptación tácita (034)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 034 de esta factura propia (lo mismo que &#x60;POST /v1/radian_events&#x60; con &#x60;event_code: \&quot;034\&quot;&#x60; e &#x60;invoice_id&#x60;). El &#x60;GET&#x60; de la misma ruta dice si ya procede. Repetirlo devuelve el mismo evento.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="tacitAcceptanceInput"> (optional)</param>
+        /// <returns>RadianEvent</returns>
+        RadianEvent CreateInvoiceTacitAcceptance(string id, string? idempotencyKey = default, TacitAcceptanceInput? tacitAcceptanceInput = default);
+
+        /// <summary>
+        /// Enviar la aceptación tácita (034)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 034 de esta factura propia (lo mismo que &#x60;POST /v1/radian_events&#x60; con &#x60;event_code: \&quot;034\&quot;&#x60; e &#x60;invoice_id&#x60;). El &#x60;GET&#x60; de la misma ruta dice si ya procede. Repetirlo devuelve el mismo evento.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="tacitAcceptanceInput"> (optional)</param>
+        /// <returns>ApiResponse of RadianEvent</returns>
+        ApiResponse<RadianEvent> CreateInvoiceTacitAcceptanceWithHttpInfo(string id, string? idempotencyKey = default, TacitAcceptanceInput? tacitAcceptanceInput = default);
         /// <summary>
         /// Archivo dian_response
         /// </summary>
@@ -255,11 +305,11 @@ namespace Trevol.Generado.Api
         /// Reenviar el correo de una factura
         /// </summary>
         /// <remarks>
-        /// Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  &#x60;Idempotency-Key&#x60; obligatoria: repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
+        /// Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  Con &#x60;Idempotency-Key&#x60; (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="emailResendRequest"> (optional)</param>
         /// <returns>EmailResend</returns>
         EmailResend SendInvoiceEmail(string id, string? idempotencyKey = default, EmailResendRequest? emailResendRequest = default);
@@ -268,14 +318,39 @@ namespace Trevol.Generado.Api
         /// Reenviar el correo de una factura
         /// </summary>
         /// <remarks>
-        /// Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  &#x60;Idempotency-Key&#x60; obligatoria: repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
+        /// Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  Con &#x60;Idempotency-Key&#x60; (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="emailResendRequest"> (optional)</param>
         /// <returns>ApiResponse of EmailResend</returns>
         ApiResponse<EmailResend> SendInvoiceEmailWithHttpInfo(string id, string? idempotencyKey = default, EmailResendRequest? emailResendRequest = default);
+        /// <summary>
+        /// Anular una factura
+        /// </summary>
+        /// <remarks>
+        /// Anula la factura validada con una nota crédito por todo su valor (concepto 2, «Anulación de factura electrónica»), con su cliente, sus líneas y su pago. Repetirlo devuelve la misma nota. Si la factura ya tiene notas crédito, la anulación pasa de su saldo (422): devuelve lo que queda con &#x60;POST /v1/invoices/{id}/credit_notes&#x60;.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id de la factura (&#x60;inv_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="invoiceVoidInput"> (optional)</param>
+        /// <returns>Document</returns>
+        Document VoidInvoice(string id, string? idempotencyKey = default, InvoiceVoidInput? invoiceVoidInput = default);
+
+        /// <summary>
+        /// Anular una factura
+        /// </summary>
+        /// <remarks>
+        /// Anula la factura validada con una nota crédito por todo su valor (concepto 2, «Anulación de factura electrónica»), con su cliente, sus líneas y su pago. Repetirlo devuelve la misma nota. Si la factura ya tiene notas crédito, la anulación pasa de su saldo (422): devuelve lo que queda con &#x60;POST /v1/invoices/{id}/credit_notes&#x60;.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id de la factura (&#x60;inv_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="invoiceVoidInput"> (optional)</param>
+        /// <returns>ApiResponse of Document</returns>
+        ApiResponse<Document> VoidInvoiceWithHttpInfo(string id, string? idempotencyKey = default, InvoiceVoidInput? invoiceVoidInput = default);
         #endregion Synchronous Operations
     }
 
@@ -294,7 +369,7 @@ namespace Trevol.Generado.Api
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
         /// <param name="invoiceInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Document</returns>
         System.Threading.Tasks.Task<Document> CorrectInvoiceAsync(string id, InvoiceInput invoiceInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -308,7 +383,7 @@ namespace Trevol.Generado.Api
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
         /// <param name="invoiceInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Document)</returns>
         System.Threading.Tasks.Task<ApiResponse<Document>> CorrectInvoiceWithHttpInfoAsync(string id, InvoiceInput invoiceInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -316,11 +391,11 @@ namespace Trevol.Generado.Api
         /// Emitir una factura
         /// </summary>
         /// <remarks>
-        /// Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. Pide &#x60;Idempotency-Key&#x60;: repetir la misma devuelve lo mismo sin enviar nada.
+        /// Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. **Reintentos:** manda tu &#x60;external_id&#x60;; repetir el pedido con el mismo &#x60;external_id&#x60; y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, &#x60;409 external_id_in_use&#x60;). &#x60;Idempotency-Key&#x60; es opcional.
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Document</returns>
         System.Threading.Tasks.Task<Document> CreateInvoiceAsync(InvoiceInput invoiceInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -329,14 +404,68 @@ namespace Trevol.Generado.Api
         /// Emitir una factura
         /// </summary>
         /// <remarks>
-        /// Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. Pide &#x60;Idempotency-Key&#x60;: repetir la misma devuelve lo mismo sin enviar nada.
+        /// Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. **Reintentos:** manda tu &#x60;external_id&#x60;; repetir el pedido con el mismo &#x60;external_id&#x60; y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, &#x60;409 external_id_in_use&#x60;). &#x60;Idempotency-Key&#x60; es opcional.
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Document)</returns>
         System.Threading.Tasks.Task<ApiResponse<Document>> CreateInvoiceWithHttpInfoAsync(InvoiceInput invoiceInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Devolver parte de una factura (nota crédito)
+        /// </summary>
+        /// <remarks>
+        /// Arma la nota crédito desde la factura validada: el cliente, la referencia y el pago salen de ella. Manda las líneas que se devuelven (&#x60;lines&#x60;, con la cantidad si es parcial) o tus propias &#x60;items&#x60;; sin ninguno, toda la factura. Responde como &#x60;POST /v1/credit_notes&#x60; (es esa operación). 409 &#x60;invalid_state&#x60; si la factura no está &#x60;accepted&#x60;; 422 si la nota pasa del saldo de la factura.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id de la factura (&#x60;inv_…&#x60;).</param>
+        /// <param name="invoiceCreditNoteInput"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Document</returns>
+        System.Threading.Tasks.Task<Document> CreateInvoiceCreditNoteAsync(string id, InvoiceCreditNoteInput invoiceCreditNoteInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Devolver parte de una factura (nota crédito)
+        /// </summary>
+        /// <remarks>
+        /// Arma la nota crédito desde la factura validada: el cliente, la referencia y el pago salen de ella. Manda las líneas que se devuelven (&#x60;lines&#x60;, con la cantidad si es parcial) o tus propias &#x60;items&#x60;; sin ninguno, toda la factura. Responde como &#x60;POST /v1/credit_notes&#x60; (es esa operación). 409 &#x60;invalid_state&#x60; si la factura no está &#x60;accepted&#x60;; 422 si la nota pasa del saldo de la factura.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id de la factura (&#x60;inv_…&#x60;).</param>
+        /// <param name="invoiceCreditNoteInput"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Document)</returns>
+        System.Threading.Tasks.Task<ApiResponse<Document>> CreateInvoiceCreditNoteWithHttpInfoAsync(string id, InvoiceCreditNoteInput invoiceCreditNoteInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Enviar la aceptación tácita (034)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 034 de esta factura propia (lo mismo que &#x60;POST /v1/radian_events&#x60; con &#x60;event_code: \&quot;034\&quot;&#x60; e &#x60;invoice_id&#x60;). El &#x60;GET&#x60; de la misma ruta dice si ya procede. Repetirlo devuelve el mismo evento.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="tacitAcceptanceInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RadianEvent</returns>
+        System.Threading.Tasks.Task<RadianEvent> CreateInvoiceTacitAcceptanceAsync(string id, string? idempotencyKey = default, TacitAcceptanceInput? tacitAcceptanceInput = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Enviar la aceptación tácita (034)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 034 de esta factura propia (lo mismo que &#x60;POST /v1/radian_events&#x60; con &#x60;event_code: \&quot;034\&quot;&#x60; e &#x60;invoice_id&#x60;). El &#x60;GET&#x60; de la misma ruta dice si ya procede. Repetirlo devuelve el mismo evento.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="tacitAcceptanceInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RadianEvent)</returns>
+        System.Threading.Tasks.Task<ApiResponse<RadianEvent>> CreateInvoiceTacitAcceptanceWithHttpInfoAsync(string id, string? idempotencyKey = default, TacitAcceptanceInput? tacitAcceptanceInput = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Archivo dian_response
         /// </summary>
@@ -562,11 +691,11 @@ namespace Trevol.Generado.Api
         /// Reenviar el correo de una factura
         /// </summary>
         /// <remarks>
-        /// Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  &#x60;Idempotency-Key&#x60; obligatoria: repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
+        /// Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  Con &#x60;Idempotency-Key&#x60; (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="emailResendRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of EmailResend</returns>
@@ -576,15 +705,42 @@ namespace Trevol.Generado.Api
         /// Reenviar el correo de una factura
         /// </summary>
         /// <remarks>
-        /// Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  &#x60;Idempotency-Key&#x60; obligatoria: repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
+        /// Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  Con &#x60;Idempotency-Key&#x60; (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="emailResendRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EmailResend)</returns>
         System.Threading.Tasks.Task<ApiResponse<EmailResend>> SendInvoiceEmailWithHttpInfoAsync(string id, string? idempotencyKey = default, EmailResendRequest? emailResendRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Anular una factura
+        /// </summary>
+        /// <remarks>
+        /// Anula la factura validada con una nota crédito por todo su valor (concepto 2, «Anulación de factura electrónica»), con su cliente, sus líneas y su pago. Repetirlo devuelve la misma nota. Si la factura ya tiene notas crédito, la anulación pasa de su saldo (422): devuelve lo que queda con &#x60;POST /v1/invoices/{id}/credit_notes&#x60;.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id de la factura (&#x60;inv_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="invoiceVoidInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Document</returns>
+        System.Threading.Tasks.Task<Document> VoidInvoiceAsync(string id, string? idempotencyKey = default, InvoiceVoidInput? invoiceVoidInput = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Anular una factura
+        /// </summary>
+        /// <remarks>
+        /// Anula la factura validada con una nota crédito por todo su valor (concepto 2, «Anulación de factura electrónica»), con su cliente, sus líneas y su pago. Repetirlo devuelve la misma nota. Si la factura ya tiene notas crédito, la anulación pasa de su saldo (422): devuelve lo que queda con &#x60;POST /v1/invoices/{id}/credit_notes&#x60;.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id de la factura (&#x60;inv_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="invoiceVoidInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Document)</returns>
+        System.Threading.Tasks.Task<ApiResponse<Document>> VoidInvoiceWithHttpInfoAsync(string id, string? idempotencyKey = default, InvoiceVoidInput? invoiceVoidInput = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -804,7 +960,7 @@ namespace Trevol.Generado.Api
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
         /// <param name="invoiceInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>Document</returns>
         public Document CorrectInvoice(string id, InvoiceInput invoiceInput, string? idempotencyKey = default)
         {
@@ -818,7 +974,7 @@ namespace Trevol.Generado.Api
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
         /// <param name="invoiceInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>ApiResponse of Document</returns>
         public Trevol.Generado.Client.ApiResponse<Document> CorrectInvoiceWithHttpInfo(string id, InvoiceInput invoiceInput, string? idempotencyKey = default)
         {
@@ -880,7 +1036,7 @@ namespace Trevol.Generado.Api
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
         /// <param name="invoiceInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Document</returns>
         public async System.Threading.Tasks.Task<Document> CorrectInvoiceAsync(string id, InvoiceInput invoiceInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
@@ -895,7 +1051,7 @@ namespace Trevol.Generado.Api
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
         /// <param name="invoiceInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Document)</returns>
         public async System.Threading.Tasks.Task<Trevol.Generado.Client.ApiResponse<Document>> CorrectInvoiceWithHttpInfoAsync(string id, InvoiceInput invoiceInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
@@ -956,11 +1112,11 @@ namespace Trevol.Generado.Api
         }
 
         /// <summary>
-        /// Emitir una factura Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. Pide &#x60;Idempotency-Key&#x60;: repetir la misma devuelve lo mismo sin enviar nada.
+        /// Emitir una factura Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. **Reintentos:** manda tu &#x60;external_id&#x60;; repetir el pedido con el mismo &#x60;external_id&#x60; y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, &#x60;409 external_id_in_use&#x60;). &#x60;Idempotency-Key&#x60; es opcional.
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>Document</returns>
         public Document CreateInvoice(InvoiceInput invoiceInput, string? idempotencyKey = default)
         {
@@ -969,11 +1125,11 @@ namespace Trevol.Generado.Api
         }
 
         /// <summary>
-        /// Emitir una factura Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. Pide &#x60;Idempotency-Key&#x60;: repetir la misma devuelve lo mismo sin enviar nada.
+        /// Emitir una factura Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. **Reintentos:** manda tu &#x60;external_id&#x60;; repetir el pedido con el mismo &#x60;external_id&#x60; y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, &#x60;409 external_id_in_use&#x60;). &#x60;Idempotency-Key&#x60; es opcional.
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>ApiResponse of Document</returns>
         public Trevol.Generado.Client.ApiResponse<Document> CreateInvoiceWithHttpInfo(InvoiceInput invoiceInput, string? idempotencyKey = default)
         {
@@ -1025,11 +1181,11 @@ namespace Trevol.Generado.Api
         }
 
         /// <summary>
-        /// Emitir una factura Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. Pide &#x60;Idempotency-Key&#x60;: repetir la misma devuelve lo mismo sin enviar nada.
+        /// Emitir una factura Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. **Reintentos:** manda tu &#x60;external_id&#x60;; repetir el pedido con el mismo &#x60;external_id&#x60; y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, &#x60;409 external_id_in_use&#x60;). &#x60;Idempotency-Key&#x60; es opcional.
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Document</returns>
         public async System.Threading.Tasks.Task<Document> CreateInvoiceAsync(InvoiceInput invoiceInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
@@ -1039,11 +1195,11 @@ namespace Trevol.Generado.Api
         }
 
         /// <summary>
-        /// Emitir una factura Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. Pide &#x60;Idempotency-Key&#x60;: repetir la misma devuelve lo mismo sin enviar nada.
+        /// Emitir una factura Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. **Reintentos:** manda tu &#x60;external_id&#x60;; repetir el pedido con el mismo &#x60;external_id&#x60; y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, &#x60;409 external_id_in_use&#x60;). &#x60;Idempotency-Key&#x60; es opcional.
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Document)</returns>
         public async System.Threading.Tasks.Task<Trevol.Generado.Client.ApiResponse<Document>> CreateInvoiceWithHttpInfoAsync(InvoiceInput invoiceInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
@@ -1092,6 +1248,312 @@ namespace Trevol.Generado.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("CreateInvoice", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Devolver parte de una factura (nota crédito) Arma la nota crédito desde la factura validada: el cliente, la referencia y el pago salen de ella. Manda las líneas que se devuelven (&#x60;lines&#x60;, con la cantidad si es parcial) o tus propias &#x60;items&#x60;; sin ninguno, toda la factura. Responde como &#x60;POST /v1/credit_notes&#x60; (es esa operación). 409 &#x60;invalid_state&#x60; si la factura no está &#x60;accepted&#x60;; 422 si la nota pasa del saldo de la factura.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id de la factura (&#x60;inv_…&#x60;).</param>
+        /// <param name="invoiceCreditNoteInput"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <returns>Document</returns>
+        public Document CreateInvoiceCreditNote(string id, InvoiceCreditNoteInput invoiceCreditNoteInput, string? idempotencyKey = default)
+        {
+            Trevol.Generado.Client.ApiResponse<Document> localVarResponse = CreateInvoiceCreditNoteWithHttpInfo(id, invoiceCreditNoteInput, idempotencyKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Devolver parte de una factura (nota crédito) Arma la nota crédito desde la factura validada: el cliente, la referencia y el pago salen de ella. Manda las líneas que se devuelven (&#x60;lines&#x60;, con la cantidad si es parcial) o tus propias &#x60;items&#x60;; sin ninguno, toda la factura. Responde como &#x60;POST /v1/credit_notes&#x60; (es esa operación). 409 &#x60;invalid_state&#x60; si la factura no está &#x60;accepted&#x60;; 422 si la nota pasa del saldo de la factura.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id de la factura (&#x60;inv_…&#x60;).</param>
+        /// <param name="invoiceCreditNoteInput"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <returns>ApiResponse of Document</returns>
+        public Trevol.Generado.Client.ApiResponse<Document> CreateInvoiceCreditNoteWithHttpInfo(string id, InvoiceCreditNoteInput invoiceCreditNoteInput, string? idempotencyKey = default)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'id' when calling InvoicesApi->CreateInvoiceCreditNote");
+
+            // verify the required parameter 'invoiceCreditNoteInput' is set
+            if (invoiceCreditNoteInput == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'invoiceCreditNoteInput' when calling InvoicesApi->CreateInvoiceCreditNote");
+
+            Trevol.Generado.Client.RequestOptions localVarRequestOptions = new Trevol.Generado.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = Trevol.Generado.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Trevol.Generado.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", Trevol.Generado.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Trevol.Generado.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = invoiceCreditNoteInput;
+
+            // authentication (llave) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Document>("/invoices/{id}/credit_notes", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateInvoiceCreditNote", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Devolver parte de una factura (nota crédito) Arma la nota crédito desde la factura validada: el cliente, la referencia y el pago salen de ella. Manda las líneas que se devuelven (&#x60;lines&#x60;, con la cantidad si es parcial) o tus propias &#x60;items&#x60;; sin ninguno, toda la factura. Responde como &#x60;POST /v1/credit_notes&#x60; (es esa operación). 409 &#x60;invalid_state&#x60; si la factura no está &#x60;accepted&#x60;; 422 si la nota pasa del saldo de la factura.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id de la factura (&#x60;inv_…&#x60;).</param>
+        /// <param name="invoiceCreditNoteInput"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Document</returns>
+        public async System.Threading.Tasks.Task<Document> CreateInvoiceCreditNoteAsync(string id, InvoiceCreditNoteInput invoiceCreditNoteInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Trevol.Generado.Client.ApiResponse<Document> localVarResponse = await CreateInvoiceCreditNoteWithHttpInfoAsync(id, invoiceCreditNoteInput, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Devolver parte de una factura (nota crédito) Arma la nota crédito desde la factura validada: el cliente, la referencia y el pago salen de ella. Manda las líneas que se devuelven (&#x60;lines&#x60;, con la cantidad si es parcial) o tus propias &#x60;items&#x60;; sin ninguno, toda la factura. Responde como &#x60;POST /v1/credit_notes&#x60; (es esa operación). 409 &#x60;invalid_state&#x60; si la factura no está &#x60;accepted&#x60;; 422 si la nota pasa del saldo de la factura.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id de la factura (&#x60;inv_…&#x60;).</param>
+        /// <param name="invoiceCreditNoteInput"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Document)</returns>
+        public async System.Threading.Tasks.Task<Trevol.Generado.Client.ApiResponse<Document>> CreateInvoiceCreditNoteWithHttpInfoAsync(string id, InvoiceCreditNoteInput invoiceCreditNoteInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'id' when calling InvoicesApi->CreateInvoiceCreditNote");
+
+            // verify the required parameter 'invoiceCreditNoteInput' is set
+            if (invoiceCreditNoteInput == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'invoiceCreditNoteInput' when calling InvoicesApi->CreateInvoiceCreditNote");
+
+
+            Trevol.Generado.Client.RequestOptions localVarRequestOptions = new Trevol.Generado.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+
+            var localVarContentType = Trevol.Generado.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Trevol.Generado.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", Trevol.Generado.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Trevol.Generado.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = invoiceCreditNoteInput;
+
+            // authentication (llave) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Document>("/invoices/{id}/credit_notes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateInvoiceCreditNote", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Enviar la aceptación tácita (034) Envía el evento 034 de esta factura propia (lo mismo que &#x60;POST /v1/radian_events&#x60; con &#x60;event_code: \&quot;034\&quot;&#x60; e &#x60;invoice_id&#x60;). El &#x60;GET&#x60; de la misma ruta dice si ya procede. Repetirlo devuelve el mismo evento.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="tacitAcceptanceInput"> (optional)</param>
+        /// <returns>RadianEvent</returns>
+        public RadianEvent CreateInvoiceTacitAcceptance(string id, string? idempotencyKey = default, TacitAcceptanceInput? tacitAcceptanceInput = default)
+        {
+            Trevol.Generado.Client.ApiResponse<RadianEvent> localVarResponse = CreateInvoiceTacitAcceptanceWithHttpInfo(id, idempotencyKey, tacitAcceptanceInput);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Enviar la aceptación tácita (034) Envía el evento 034 de esta factura propia (lo mismo que &#x60;POST /v1/radian_events&#x60; con &#x60;event_code: \&quot;034\&quot;&#x60; e &#x60;invoice_id&#x60;). El &#x60;GET&#x60; de la misma ruta dice si ya procede. Repetirlo devuelve el mismo evento.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="tacitAcceptanceInput"> (optional)</param>
+        /// <returns>ApiResponse of RadianEvent</returns>
+        public Trevol.Generado.Client.ApiResponse<RadianEvent> CreateInvoiceTacitAcceptanceWithHttpInfo(string id, string? idempotencyKey = default, TacitAcceptanceInput? tacitAcceptanceInput = default)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'id' when calling InvoicesApi->CreateInvoiceTacitAcceptance");
+
+            Trevol.Generado.Client.RequestOptions localVarRequestOptions = new Trevol.Generado.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = Trevol.Generado.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Trevol.Generado.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", Trevol.Generado.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Trevol.Generado.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = tacitAcceptanceInput;
+
+            // authentication (llave) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<RadianEvent>("/invoices/{id}/tacit_acceptance", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateInvoiceTacitAcceptance", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Enviar la aceptación tácita (034) Envía el evento 034 de esta factura propia (lo mismo que &#x60;POST /v1/radian_events&#x60; con &#x60;event_code: \&quot;034\&quot;&#x60; e &#x60;invoice_id&#x60;). El &#x60;GET&#x60; de la misma ruta dice si ya procede. Repetirlo devuelve el mismo evento.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="tacitAcceptanceInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RadianEvent</returns>
+        public async System.Threading.Tasks.Task<RadianEvent> CreateInvoiceTacitAcceptanceAsync(string id, string? idempotencyKey = default, TacitAcceptanceInput? tacitAcceptanceInput = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Trevol.Generado.Client.ApiResponse<RadianEvent> localVarResponse = await CreateInvoiceTacitAcceptanceWithHttpInfoAsync(id, idempotencyKey, tacitAcceptanceInput, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Enviar la aceptación tácita (034) Envía el evento 034 de esta factura propia (lo mismo que &#x60;POST /v1/radian_events&#x60; con &#x60;event_code: \&quot;034\&quot;&#x60; e &#x60;invoice_id&#x60;). El &#x60;GET&#x60; de la misma ruta dice si ya procede. Repetirlo devuelve el mismo evento.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="tacitAcceptanceInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RadianEvent)</returns>
+        public async System.Threading.Tasks.Task<Trevol.Generado.Client.ApiResponse<RadianEvent>> CreateInvoiceTacitAcceptanceWithHttpInfoAsync(string id, string? idempotencyKey = default, TacitAcceptanceInput? tacitAcceptanceInput = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'id' when calling InvoicesApi->CreateInvoiceTacitAcceptance");
+
+
+            Trevol.Generado.Client.RequestOptions localVarRequestOptions = new Trevol.Generado.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+
+            var localVarContentType = Trevol.Generado.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Trevol.Generado.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", Trevol.Generado.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Trevol.Generado.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = tacitAcceptanceInput;
+
+            // authentication (llave) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<RadianEvent>("/invoices/{id}/tacit_acceptance", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateInvoiceTacitAcceptance", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -2344,11 +2806,11 @@ namespace Trevol.Generado.Api
         }
 
         /// <summary>
-        /// Reenviar el correo de una factura Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  &#x60;Idempotency-Key&#x60; obligatoria: repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
+        /// Reenviar el correo de una factura Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  Con &#x60;Idempotency-Key&#x60; (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="emailResendRequest"> (optional)</param>
         /// <returns>EmailResend</returns>
         public EmailResend SendInvoiceEmail(string id, string? idempotencyKey = default, EmailResendRequest? emailResendRequest = default)
@@ -2358,11 +2820,11 @@ namespace Trevol.Generado.Api
         }
 
         /// <summary>
-        /// Reenviar el correo de una factura Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  &#x60;Idempotency-Key&#x60; obligatoria: repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
+        /// Reenviar el correo de una factura Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  Con &#x60;Idempotency-Key&#x60; (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="emailResendRequest"> (optional)</param>
         /// <returns>ApiResponse of EmailResend</returns>
         public Trevol.Generado.Client.ApiResponse<EmailResend> SendInvoiceEmailWithHttpInfo(string id, string? idempotencyKey = default, EmailResendRequest? emailResendRequest = default)
@@ -2416,11 +2878,11 @@ namespace Trevol.Generado.Api
         }
 
         /// <summary>
-        /// Reenviar el correo de una factura Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  &#x60;Idempotency-Key&#x60; obligatoria: repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
+        /// Reenviar el correo de una factura Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  Con &#x60;Idempotency-Key&#x60; (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="emailResendRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of EmailResend</returns>
@@ -2431,11 +2893,11 @@ namespace Trevol.Generado.Api
         }
 
         /// <summary>
-        /// Reenviar el correo de una factura Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  &#x60;Idempotency-Key&#x60; obligatoria: repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
+        /// Reenviar el correo de una factura Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  Con &#x60;Idempotency-Key&#x60; (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="emailResendRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EmailResend)</returns>
@@ -2486,6 +2948,155 @@ namespace Trevol.Generado.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("SendInvoiceEmail", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Anular una factura Anula la factura validada con una nota crédito por todo su valor (concepto 2, «Anulación de factura electrónica»), con su cliente, sus líneas y su pago. Repetirlo devuelve la misma nota. Si la factura ya tiene notas crédito, la anulación pasa de su saldo (422): devuelve lo que queda con &#x60;POST /v1/invoices/{id}/credit_notes&#x60;.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id de la factura (&#x60;inv_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="invoiceVoidInput"> (optional)</param>
+        /// <returns>Document</returns>
+        public Document VoidInvoice(string id, string? idempotencyKey = default, InvoiceVoidInput? invoiceVoidInput = default)
+        {
+            Trevol.Generado.Client.ApiResponse<Document> localVarResponse = VoidInvoiceWithHttpInfo(id, idempotencyKey, invoiceVoidInput);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Anular una factura Anula la factura validada con una nota crédito por todo su valor (concepto 2, «Anulación de factura electrónica»), con su cliente, sus líneas y su pago. Repetirlo devuelve la misma nota. Si la factura ya tiene notas crédito, la anulación pasa de su saldo (422): devuelve lo que queda con &#x60;POST /v1/invoices/{id}/credit_notes&#x60;.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id de la factura (&#x60;inv_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="invoiceVoidInput"> (optional)</param>
+        /// <returns>ApiResponse of Document</returns>
+        public Trevol.Generado.Client.ApiResponse<Document> VoidInvoiceWithHttpInfo(string id, string? idempotencyKey = default, InvoiceVoidInput? invoiceVoidInput = default)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'id' when calling InvoicesApi->VoidInvoice");
+
+            Trevol.Generado.Client.RequestOptions localVarRequestOptions = new Trevol.Generado.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = Trevol.Generado.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Trevol.Generado.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", Trevol.Generado.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Trevol.Generado.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = invoiceVoidInput;
+
+            // authentication (llave) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Document>("/invoices/{id}/void", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("VoidInvoice", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Anular una factura Anula la factura validada con una nota crédito por todo su valor (concepto 2, «Anulación de factura electrónica»), con su cliente, sus líneas y su pago. Repetirlo devuelve la misma nota. Si la factura ya tiene notas crédito, la anulación pasa de su saldo (422): devuelve lo que queda con &#x60;POST /v1/invoices/{id}/credit_notes&#x60;.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id de la factura (&#x60;inv_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="invoiceVoidInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Document</returns>
+        public async System.Threading.Tasks.Task<Document> VoidInvoiceAsync(string id, string? idempotencyKey = default, InvoiceVoidInput? invoiceVoidInput = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Trevol.Generado.Client.ApiResponse<Document> localVarResponse = await VoidInvoiceWithHttpInfoAsync(id, idempotencyKey, invoiceVoidInput, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Anular una factura Anula la factura validada con una nota crédito por todo su valor (concepto 2, «Anulación de factura electrónica»), con su cliente, sus líneas y su pago. Repetirlo devuelve la misma nota. Si la factura ya tiene notas crédito, la anulación pasa de su saldo (422): devuelve lo que queda con &#x60;POST /v1/invoices/{id}/credit_notes&#x60;.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id de la factura (&#x60;inv_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="invoiceVoidInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Document)</returns>
+        public async System.Threading.Tasks.Task<Trevol.Generado.Client.ApiResponse<Document>> VoidInvoiceWithHttpInfoAsync(string id, string? idempotencyKey = default, InvoiceVoidInput? invoiceVoidInput = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'id' when calling InvoicesApi->VoidInvoice");
+
+
+            Trevol.Generado.Client.RequestOptions localVarRequestOptions = new Trevol.Generado.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+
+            var localVarContentType = Trevol.Generado.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Trevol.Generado.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", Trevol.Generado.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Trevol.Generado.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = invoiceVoidInput;
+
+            // authentication (llave) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Document>("/invoices/{id}/void", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("VoidInvoice", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

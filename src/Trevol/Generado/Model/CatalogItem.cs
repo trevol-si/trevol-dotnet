@@ -55,7 +55,8 @@ namespace Trevol.Generado.Model
         /// <param name="consignment">La remesa del RNDC (transporte de carga, 12). Solo en facturas..</param>
         /// <param name="notary">Matrícula inmobiliaria y valor comercial (notarios, 14). Solo en facturas..</param>
         /// <param name="properties">Propiedades libres de la línea (hasta 20; no en el transporte de carga). Solo en facturas..</param>
-        public CatalogItem(string productId = default, string code = default, string description = default, string unit = default, string quantity = default, string unitPrice = default, List<ItemTax> taxes = default, List<ItemAllowance> discounts = default, List<ItemAllowance> charges = default, List<ItemWithholding> withholdings = default, FreeOfCharge freeOfCharge = default, StandardCode standardCode = default, string brand = default, string model = default, string aiu = default, string aiuContract = default, string income = default, ItemMandator mandator = default, ItemConsignment consignment = default, ItemNotary notary = default, List<ItemProperty> properties = default)
+        /// <param name="vat">Atajo del IVA: &#x60;\&quot;vat\&quot;: 19&#x60; es lo mismo que &#x60;\&quot;taxes\&quot;: [{\&quot;code\&quot;: \&quot;01\&quot;, \&quot;rate\&quot;: 19}]&#x60; (19, 5 o 0). Se suma a los demás impuestos de &#x60;taxes&#x60;; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en &#x60;taxes&#x60;..</param>
+        public CatalogItem(string productId = default, string code = default, string description = default, string unit = default, string quantity = default, string unitPrice = default, List<ItemTax> taxes = default, List<ItemAllowance> discounts = default, List<ItemAllowance> charges = default, List<ItemWithholding> withholdings = default, FreeOfCharge freeOfCharge = default, StandardCode standardCode = default, string brand = default, string model = default, string aiu = default, string aiuContract = default, string income = default, ItemMandator mandator = default, ItemConsignment consignment = default, ItemNotary notary = default, List<ItemProperty> properties = default, string vat = default)
         {
             this.ProductId = productId;
             this.Code = code;
@@ -78,6 +79,7 @@ namespace Trevol.Generado.Model
             this.Consignment = consignment;
             this.Notary = notary;
             this.Properties = properties;
+            this.Vat = vat;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -222,6 +224,13 @@ namespace Trevol.Generado.Model
         public List<ItemProperty> Properties { get; set; }
 
         /// <summary>
+        /// Atajo del IVA: &#x60;\&quot;vat\&quot;: 19&#x60; es lo mismo que &#x60;\&quot;taxes\&quot;: [{\&quot;code\&quot;: \&quot;01\&quot;, \&quot;rate\&quot;: 19}]&#x60; (19, 5 o 0). Se suma a los demás impuestos de &#x60;taxes&#x60;; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en &#x60;taxes&#x60;.
+        /// </summary>
+        /// <value>Atajo del IVA: &#x60;\&quot;vat\&quot;: 19&#x60; es lo mismo que &#x60;\&quot;taxes\&quot;: [{\&quot;code\&quot;: \&quot;01\&quot;, \&quot;rate\&quot;: 19}]&#x60; (19, 5 o 0). Se suma a los demás impuestos de &#x60;taxes&#x60;; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en &#x60;taxes&#x60;.</value>
+        [DataMember(Name = "vat", EmitDefaultValue = false)]
+        public string Vat { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -256,6 +265,7 @@ namespace Trevol.Generado.Model
             sb.Append("  Consignment: ").Append(Consignment).Append("\n");
             sb.Append("  Notary: ").Append(Notary).Append("\n");
             sb.Append("  Properties: ").Append(Properties).Append("\n");
+            sb.Append("  Vat: ").Append(Vat).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

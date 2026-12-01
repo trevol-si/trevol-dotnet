@@ -6,7 +6,7 @@ namespace Trevol.Generado
 {
     public static class Tablas
     {
-        public const string Version = "0.7.0";
+        public const string Version = "0.8.0";
         public const string ApiVersion = "2026-11-28";
 
         /// <summary>Una operación de la API. Reintento: «seguro» (GET, preview, PATCH y todo POST/PUT con Idempotency-Key que no devuelva un secreto una sola vez) o «solo_429». Binario: «pdf», «xml», «zip», «csv» (los reportes: CSV o Excel), «png» (el logo de la empresa) o null.</summary>
@@ -30,9 +30,13 @@ namespace Trevol.Generado
 
         public static readonly IReadOnlyList<Operacion> Operaciones = new Operacion[]
         {
+            new Operacion("acceptDianDocument", "POST", "/dian_documents/{id}/accept", "DianDocuments", true, "seguro", null, "api_o_administracion"),
+            new Operacion("acknowledgeDianDocument", "POST", "/dian_documents/{id}/acknowledge", "DianDocuments", true, "seguro", null, "api_o_administracion"),
             new Operacion("archivePdfDesign", "POST", "/pdf_designs/{id}/archive", "PdfDesigns", false, "solo_429", null, "api_o_administracion"),
             new Operacion("associateNumberingRange", "POST", "/numbering_ranges/{id}/associate", "NumberingRanges", true, "seguro", null, "api_o_administracion"),
             new Operacion("cancelNumberingRequest", "POST", "/numbering_requests/{id}/cancel", "NumberingRequests", false, "solo_429", null, "api_o_administracion"),
+            new Operacion("claimDianDocument", "POST", "/dian_documents/{id}/claim", "DianDocuments", true, "seguro", null, "api_o_administracion"),
+            new Operacion("confirmDianDocumentReceipt", "POST", "/dian_documents/{id}/confirm_receipt", "DianDocuments", true, "seguro", null, "api_o_administracion"),
             new Operacion("correctCreditNote", "PUT", "/credit_notes/{id}", "CreditNotes", true, "seguro", null, "api_o_administracion"),
             new Operacion("correctDebitNote", "PUT", "/debit_notes/{id}", "DebitNotes", true, "seguro", null, "api_o_administracion"),
             new Operacion("correctEquivalentDocument", "PUT", "/equivalent_documents/{id}", "EquivalentDocuments", true, "seguro", null, "api_o_administracion"),
@@ -53,6 +57,8 @@ namespace Trevol.Generado
             new Operacion("createEquivalentDocumentAdjustment", "POST", "/equivalent_document_adjustments", "EquivalentDocumentAdjustments", true, "seguro", null, "api_o_administracion"),
             new Operacion("createInvoice", "POST", "/invoices", "Invoices", true, "seguro", null, "api_o_administracion"),
             new Operacion("createInvoiceBatch", "POST", "/invoice_batches", "InvoiceBatches", true, "seguro", null, "api_o_administracion"),
+            new Operacion("createInvoiceCreditNote", "POST", "/invoices/{id}/credit_notes", "Invoices", true, "seguro", null, "api_o_administracion"),
+            new Operacion("createInvoiceTacitAcceptance", "POST", "/invoices/{id}/tacit_acceptance", "Invoices", true, "seguro", null, "api_o_administracion"),
             new Operacion("createNumberingRequest", "POST", "/numbering_requests", "NumberingRequests", true, "seguro", null, "api_o_administracion"),
             new Operacion("createPaperNumberingRange", "POST", "/paper_numbering_ranges", "PaperNumberingRanges", true, "seguro", null, "api_o_administracion"),
             new Operacion("createPayroll", "POST", "/payrolls", "Payrolls", true, "seguro", null, "api_o_administracion"),
@@ -209,7 +215,8 @@ namespace Trevol.Generado
             new Operacion("updatePdfDesign", "PATCH", "/pdf_designs/{id}", "PdfDesigns", false, "seguro", null, "api_o_administracion"),
             new Operacion("updatePdfSettings", "PATCH", "/company/pdf_settings", "CompanySettings", false, "seguro", null, "api_o_administracion"),
             new Operacion("updateProduct", "PATCH", "/products/{id}", "Products", false, "seguro", null, "api_o_administracion"),
-            new Operacion("updateWebhookEndpoint", "PATCH", "/webhook_endpoints/{id}", "WebhookEndpoints", false, "seguro", null, "api_o_administracion")
+            new Operacion("updateWebhookEndpoint", "PATCH", "/webhook_endpoints/{id}", "WebhookEndpoints", false, "seguro", null, "api_o_administracion"),
+            new Operacion("voidInvoice", "POST", "/invoices/{id}/void", "Invoices", true, "seguro", null, "api_o_administracion")
         };
 
         /// <summary>El nombre de cada etiqueta del SDK (una propiedad del cliente por etiqueta).</summary>

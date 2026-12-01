@@ -55,7 +55,8 @@ namespace Trevol.Generado.Model
         /// <param name="tacit">033 rechazada con DC24c: la factura ya quedó aceptada tácitamente..</param>
         /// <param name="createdAt">createdAt.</param>
         /// <param name="updatedAt">updatedAt.</param>
-        public RadianEvent(string id = default, string varObject = default, string varEnvironment = default, string status = default, string eventCode = default, string number = default, string prefix = default, string externalId = default, string origin = default, string cude = default, DateTimeOffset? issuedAt = default, RadianEventInvoice invoice = default, EventClaim claim = default, string software = default, string provider = default, DianResult dian = default, bool alreadyRegistered = default, bool alreadyRegisteredElsewhere = default, bool tacit = default, DateTimeOffset createdAt = default, DateTimeOffset? updatedAt = default)
+        /// <param name="fileUrls">La URL de cada archivo (la misma ruta &#x60;GET …/{id}/{archivo}&#x60;, con tu llave), o &#x60;null&#x60; mientras la DIAN no lo valida..</param>
+        public RadianEvent(string id = default, string varObject = default, string varEnvironment = default, string status = default, string eventCode = default, string number = default, string prefix = default, string externalId = default, string origin = default, string cude = default, DateTimeOffset? issuedAt = default, RadianEventInvoice invoice = default, EventClaim claim = default, string software = default, string provider = default, DianResult dian = default, bool alreadyRegistered = default, bool alreadyRegisteredElsewhere = default, bool tacit = default, DateTimeOffset createdAt = default, DateTimeOffset? updatedAt = default, RadianEventFileUrls fileUrls = default)
         {
             this.Id = id;
             this.Object = varObject;
@@ -78,6 +79,7 @@ namespace Trevol.Generado.Model
             this.Tacit = tacit;
             this.CreatedAt = createdAt;
             this.UpdatedAt = updatedAt;
+            this.FileUrls = fileUrls;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -219,6 +221,13 @@ namespace Trevol.Generado.Model
         public DateTimeOffset? UpdatedAt { get; set; }
 
         /// <summary>
+        /// La URL de cada archivo (la misma ruta &#x60;GET …/{id}/{archivo}&#x60;, con tu llave), o &#x60;null&#x60; mientras la DIAN no lo valida.
+        /// </summary>
+        /// <value>La URL de cada archivo (la misma ruta &#x60;GET …/{id}/{archivo}&#x60;, con tu llave), o &#x60;null&#x60; mientras la DIAN no lo valida.</value>
+        [DataMember(Name = "file_urls", EmitDefaultValue = false)]
+        public RadianEventFileUrls FileUrls { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -253,6 +262,7 @@ namespace Trevol.Generado.Model
             sb.Append("  Tacit: ").Append(Tacit).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
+            sb.Append("  FileUrls: ").Append(FileUrls).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

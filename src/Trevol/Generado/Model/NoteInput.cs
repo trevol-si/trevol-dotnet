@@ -53,7 +53,7 @@ namespace Trevol.Generado.Model
         /// <param name="prepayments">Anticipos (informativos: no restan del total)..</param>
         /// <param name="withholdings">Retenciones (informativas): 05 ReteIVA, 06 ReteRenta, 07 ReteICA..</param>
         /// <param name="rounding">true &#x3D; redondeo al peso; o un valor entre -2.00 y 2.00. (Un booleano o un decimal con punto.).</param>
-        /// <param name="concept">Concepto de corrección: NC 1–6, ND 1–4. (required).</param>
+        /// <param name="concept">Concepto de corrección: NC 1–6, ND 1–4. En la nota crédito también su nombre: &#x60;return&#x60; (1), &#x60;void&#x60; (2), &#x60;discount&#x60; (3), &#x60;price_adjustment&#x60; (4), &#x60;early_payment_discount&#x60; (5), &#x60;volume_discount&#x60; (6); en la débito: &#x60;interest&#x60; (1), &#x60;expenses&#x60; (2), &#x60;value_change&#x60; (3), &#x60;other&#x60; (4). (required).</param>
         /// <param name="description">description.</param>
         /// <param name="invoice">invoice.</param>
         /// <param name="pdfDesignId">El diseño del PDF de este documento (&#x60;pdd_…&#x60; o &#x60;classic&#x60;); gana al de la numeración y al predeterminado. &#x60;null&#x60; es lo mismo que no mandarlo. Guía: Diseño del PDF..</param>
@@ -160,9 +160,9 @@ namespace Trevol.Generado.Model
         public Object Rounding { get; set; }
 
         /// <summary>
-        /// Concepto de corrección: NC 1–6, ND 1–4.
+        /// Concepto de corrección: NC 1–6, ND 1–4. En la nota crédito también su nombre: &#x60;return&#x60; (1), &#x60;void&#x60; (2), &#x60;discount&#x60; (3), &#x60;price_adjustment&#x60; (4), &#x60;early_payment_discount&#x60; (5), &#x60;volume_discount&#x60; (6); en la débito: &#x60;interest&#x60; (1), &#x60;expenses&#x60; (2), &#x60;value_change&#x60; (3), &#x60;other&#x60; (4).
         /// </summary>
-        /// <value>Concepto de corrección: NC 1–6, ND 1–4.</value>
+        /// <value>Concepto de corrección: NC 1–6, ND 1–4. En la nota crédito también su nombre: &#x60;return&#x60; (1), &#x60;void&#x60; (2), &#x60;discount&#x60; (3), &#x60;price_adjustment&#x60; (4), &#x60;early_payment_discount&#x60; (5), &#x60;volume_discount&#x60; (6); en la débito: &#x60;interest&#x60; (1), &#x60;expenses&#x60; (2), &#x60;value_change&#x60; (3), &#x60;other&#x60; (4).</value>
         [DataMember(Name = "concept", IsRequired = true, EmitDefaultValue = true)]
         public string Concept { get; set; }
 

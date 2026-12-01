@@ -279,7 +279,7 @@ public class LlaveAdministracionTests
         var c = await b.Trevol.Account.CreateAccountCompanyAsync(new AccountCompanyInput(nit: "900373427", name: "DISTRIBUIDORA LOS ANDES SAS"));
         Assert.Equal("pending", c.Status);
         Assert.Equal(2, b.Peticiones.Count);
-        Assert.Equal("00000000-0000-4000-8000-000000000001", b.Peticiones[0].Cabeceras["Idempotency-Key"]);
+        Assert.Equal("trevol-sdk:00000000-0000-4000-8000-000000000001", b.Peticiones[0].Cabeceras["Idempotency-Key"]);
         Assert.Equal(b.Peticiones[0].Cabeceras["Idempotency-Key"], b.Peticiones[1].Cabeceras["Idempotency-Key"]);
         Assert.Contains("\"nit\":\"900373427\"", b.Peticiones[0].Cuerpo);
         foreach (var p in b.Peticiones) SinCabecerasDeEmpresa(p);
@@ -296,7 +296,7 @@ public class LlaveAdministracionTests
 
         var a = new Banco(AdminTest, null, Banco.Problema(503, "dian_unavailable", "{\"retryable\":true}"));
         var e = await Assert.ThrowsAsync<DianUnavailableException>(() => a.Trevol.Account.CreateAccountCompanyApiKeyAsync(Empresa, entrada));
-        Assert.Equal("00000000-0000-4000-8000-000000000001", e.IdempotencyKey);
+        Assert.Equal("trevol-sdk:00000000-0000-4000-8000-000000000001", e.IdempotencyKey);
         Assert.Single(a.Peticiones);
         Assert.Empty(a.Esperas);
 

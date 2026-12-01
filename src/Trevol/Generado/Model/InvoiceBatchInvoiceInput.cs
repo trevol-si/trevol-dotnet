@@ -26,7 +26,7 @@ using OpenAPIDateConverter = Trevol.Generado.Client.OpenAPIDateConverter;
 namespace Trevol.Generado.Model
 {
     /// <summary>
-    /// El cuerpo de &#x60;POST /v1/invoices&#x60; (los campos y las reglas de InvoiceInput) más su &#x60;idempotency_key&#x60;. Sin &#x60;contingency&#x60; (la 03 va sola). Cada factura puede elegir su numeración con &#x60;numbering&#x60;; si no sirve, esa factura queda &#x60;failed&#x60; sin numerarse.
+    /// El cuerpo de &#x60;POST /v1/invoices&#x60; (los campos y las reglas de InvoiceInput) y, si quieres, su &#x60;idempotency_key&#x60;. Sin &#x60;contingency&#x60; (la 03 va sola). Cada factura puede elegir su numeración con &#x60;numbering&#x60;; si no sirve, esa factura queda &#x60;failed&#x60; sin numerarse.
     /// </summary>
     [DataContract(Name = "InvoiceBatchInvoiceInput")]
     public partial class InvoiceBatchInvoiceInput
@@ -42,7 +42,7 @@ namespace Trevol.Generado.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="InvoiceBatchInvoiceInput" /> class.
         /// </summary>
-        /// <param name="idempotencyKey">La Idempotency-Key de ESTA factura (la misma que usarías en POST /v1/invoices): única en el lote y distinta de la del lote. (required).</param>
+        /// <param name="idempotencyKey">Opcional: la Idempotency-Key de ESTA factura (la misma que usarías en POST /v1/invoices), única en el lote y distinta de la del lote. Sin ella, la factura usa su &#x60;external_id&#x60; como clave (como POST /v1/invoices)..</param>
         /// <param name="externalId">externalId.</param>
         /// <param name="customer">customer.</param>
         /// <param name="items">items (required).</param>
@@ -66,18 +66,13 @@ namespace Trevol.Generado.Model
         /// <param name="pdfDesignId">pdfDesignId.</param>
         public InvoiceBatchInvoiceInput(string idempotencyKey = default, string externalId = default, Customer customer = default, List<ItemInput> items = default, Payment payment = default, List<string> notes = default, Period period = default, References references = default, List<AllowanceCharge> allowanceCharges = default, List<Prepayment> prepayments = default, List<Withholding> withholdings = default, Object rounding = default, string documentType = default, string operationType = default, Currency currency = default, bool copTotals = default, DeliveryTerms deliveryTerms = default, Shipment shipment = default, string dueDiligence = default, Interoperability interoperability = default, Numbering numbering = default, string pdfDesignId = default)
         {
-            // to ensure "idempotencyKey" is required (not null)
-            if (idempotencyKey == null)
-            {
-                throw new ArgumentNullException("idempotencyKey is a required property for InvoiceBatchInvoiceInput and cannot be null");
-            }
-            this.IdempotencyKey = idempotencyKey;
             // to ensure "items" is required (not null)
             if (items == null)
             {
                 throw new ArgumentNullException("items is a required property for InvoiceBatchInvoiceInput and cannot be null");
             }
             this.Items = items;
+            this.IdempotencyKey = idempotencyKey;
             this.ExternalId = externalId;
             this.Customer = customer;
             this.Payment = payment;
@@ -102,10 +97,10 @@ namespace Trevol.Generado.Model
         }
 
         /// <summary>
-        /// La Idempotency-Key de ESTA factura (la misma que usarías en POST /v1/invoices): única en el lote y distinta de la del lote.
+        /// Opcional: la Idempotency-Key de ESTA factura (la misma que usarías en POST /v1/invoices), única en el lote y distinta de la del lote. Sin ella, la factura usa su &#x60;external_id&#x60; como clave (como POST /v1/invoices).
         /// </summary>
-        /// <value>La Idempotency-Key de ESTA factura (la misma que usarías en POST /v1/invoices): única en el lote y distinta de la del lote.</value>
-        [DataMember(Name = "idempotency_key", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>Opcional: la Idempotency-Key de ESTA factura (la misma que usarías en POST /v1/invoices), única en el lote y distinta de la del lote. Sin ella, la factura usa su &#x60;external_id&#x60; como clave (como POST /v1/invoices).</value>
+        [DataMember(Name = "idempotency_key", EmitDefaultValue = false)]
         public string IdempotencyKey { get; set; }
 
         /// <summary>

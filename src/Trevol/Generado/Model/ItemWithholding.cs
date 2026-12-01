@@ -42,7 +42,7 @@ namespace Trevol.Generado.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ItemWithholding" /> class.
         /// </summary>
-        /// <param name="code">Código (texto). (required).</param>
+        /// <param name="code">Código (texto). También su nombre: &#x60;reteiva&#x60; (05), &#x60;reterenta&#x60; (06), &#x60;reteica&#x60; (07). (required).</param>
         /// <param name="rate">Tarifa en % (ICA y ReteICA: por mil). (required).</param>
         /// <param name="selfWithholding">selfWithholding.</param>
         public ItemWithholding(string code = default, string rate = default, bool selfWithholding = default)
@@ -64,9 +64,9 @@ namespace Trevol.Generado.Model
         }
 
         /// <summary>
-        /// Código (texto).
+        /// Código (texto). También su nombre: &#x60;reteiva&#x60; (05), &#x60;reterenta&#x60; (06), &#x60;reteica&#x60; (07).
         /// </summary>
-        /// <value>Código (texto).</value>
+        /// <value>Código (texto). También su nombre: &#x60;reteiva&#x60; (05), &#x60;reterenta&#x60; (06), &#x60;reteica&#x60; (07).</value>
         [DataMember(Name = "code", IsRequired = true, EmitDefaultValue = true)]
         public string Code { get; set; }
 

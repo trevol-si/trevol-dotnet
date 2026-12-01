@@ -14,7 +14,7 @@ public class IdempotenciaTests
         await b.Trevol.Invoices.CreateInvoiceAsync(Entrada());
         var claves = b.Peticiones.Select(p => p.Cabeceras["Idempotency-Key"]).ToArray();
         Assert.Equal(3, claves.Length);
-        Assert.Equal(new[] { "00000000-0000-4000-8000-000000000001" }, claves.Distinct().ToArray());
+        Assert.Equal(new[] { "trevol-sdk:00000000-0000-4000-8000-000000000001" }, claves.Distinct().ToArray());
         Assert.Single(b.Peticiones.Select(p => p.Cuerpo).Distinct()); // el cuerpo viaja entero en cada intento
         Assert.Contains("\"external_id\":\"VENTA-2026-000123\"", b.Peticiones[2].Cuerpo.Replace(" ", ""));
         Assert.Equal(2, b.Esperas.Count);
@@ -51,7 +51,7 @@ public class IdempotenciaTests
     {
         var b = new Banco(Banco.Problema(422, "dian_rejected"));
         var e = await Assert.ThrowsAsync<DianRejectedException>(() => b.Trevol.Invoices.CreateInvoiceAsync(Entrada()));
-        Assert.Equal("00000000-0000-4000-8000-000000000001", e.IdempotencyKey);
+        Assert.Equal("trevol-sdk:00000000-0000-4000-8000-000000000001", e.IdempotencyKey);
     }
 
     [Fact]

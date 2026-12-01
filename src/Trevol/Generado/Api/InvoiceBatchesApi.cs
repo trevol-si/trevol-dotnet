@@ -35,7 +35,7 @@ namespace Trevol.Generado.Api
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceBatchInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>InvoiceBatch</returns>
         InvoiceBatch CreateInvoiceBatch(InvoiceBatchInput invoiceBatchInput, string? idempotencyKey = default);
 
@@ -47,7 +47,7 @@ namespace Trevol.Generado.Api
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceBatchInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>ApiResponse of InvoiceBatch</returns>
         ApiResponse<InvoiceBatch> CreateInvoiceBatchWithHttpInfo(InvoiceBatchInput invoiceBatchInput, string? idempotencyKey = default);
         /// <summary>
@@ -111,7 +111,7 @@ namespace Trevol.Generado.Api
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceBatchInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of InvoiceBatch</returns>
         System.Threading.Tasks.Task<InvoiceBatch> CreateInvoiceBatchAsync(InvoiceBatchInput invoiceBatchInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -124,7 +124,7 @@ namespace Trevol.Generado.Api
         /// </remarks>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceBatchInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (InvoiceBatch)</returns>
         System.Threading.Tasks.Task<ApiResponse<InvoiceBatch>> CreateInvoiceBatchWithHttpInfoAsync(InvoiceBatchInput invoiceBatchInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -400,7 +400,7 @@ namespace Trevol.Generado.Api
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceBatchInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>InvoiceBatch</returns>
         public InvoiceBatch CreateInvoiceBatch(InvoiceBatchInput invoiceBatchInput, string? idempotencyKey = default)
         {
@@ -413,7 +413,7 @@ namespace Trevol.Generado.Api
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceBatchInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <returns>ApiResponse of InvoiceBatch</returns>
         public Trevol.Generado.Client.ApiResponse<InvoiceBatch> CreateInvoiceBatchWithHttpInfo(InvoiceBatchInput invoiceBatchInput, string? idempotencyKey = default)
         {
@@ -469,7 +469,7 @@ namespace Trevol.Generado.Api
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceBatchInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of InvoiceBatch</returns>
         public async System.Threading.Tasks.Task<InvoiceBatch> CreateInvoiceBatchAsync(InvoiceBatchInput invoiceBatchInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
@@ -483,7 +483,7 @@ namespace Trevol.Generado.Api
         /// </summary>
         /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceBatchInput"></param>
-        /// <param name="idempotencyKey">Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (InvoiceBatch)</returns>
         public async System.Threading.Tasks.Task<Trevol.Generado.Client.ApiResponse<InvoiceBatch>> CreateInvoiceBatchWithHttpInfoAsync(InvoiceBatchInput invoiceBatchInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)

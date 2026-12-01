@@ -32,14 +32,49 @@ namespace Trevol.Generado.Model
     public partial class Item
     {
         /// <summary>
+        /// Mandatos (11): \&quot;own\&quot; (por defecto) o \&quot;third_party\&quot; (con &#x60;mandator&#x60;). Solo en facturas.
+        /// </summary>
+        /// <value>Mandatos (11): \&quot;own\&quot; (por defecto) o \&quot;third_party\&quot; (con &#x60;mandator&#x60;). Solo en facturas.</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum IncomeEnum
+        {
+            /// <summary>
+            /// Enum Own for value: own
+            /// </summary>
+            [EnumMember(Value = "own")]
+            Own = 1,
+
+            /// <summary>
+            /// Enum ThirdParty for value: third_party
+            /// </summary>
+            [EnumMember(Value = "third_party")]
+            ThirdParty = 2
+        }
+
+
+        /// <summary>
+        /// Mandatos (11): \&quot;own\&quot; (por defecto) o \&quot;third_party\&quot; (con &#x60;mandator&#x60;). Solo en facturas.
+        /// </summary>
+        /// <value>Mandatos (11): \&quot;own\&quot; (por defecto) o \&quot;third_party\&quot; (con &#x60;mandator&#x60;). Solo en facturas.</value>
+        [DataMember(Name = "income", EmitDefaultValue = false)]
+        public IncomeEnum? Income { get; set; }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Item" /> class.
+        /// </summary>
+        [JsonConstructorAttribute]
+        protected Item()
+        {
+            this.AdditionalProperties = new Dictionary<string, object>();
+        }
+        /// <summary>
         /// Initializes a new instance of the <see cref="Item" /> class.
         /// </summary>
         /// <param name="productId">Facturar con un producto del catálogo (&#x60;prod_…&#x60;): pone el código, la descripción (su nombre), la unidad, el precio y los impuestos; lo que mandes en el ítem pisa lo del producto. Con &#x60;product_id&#x60; solo &#x60;quantity&#x60; es obligatoria. No va en el documento soporte. Solo de entrada: los ítems de las respuestas no lo traen (se reenvían tal cual, sin volver al catálogo)..</param>
         /// <param name="code">Código (texto)..</param>
-        /// <param name="description">description.</param>
+        /// <param name="description">description (required).</param>
         /// <param name="unit">Unidad de medida (tabla 13.3.6). Por defecto 94 (unidad)..</param>
-        /// <param name="quantity">Número o texto decimal con punto («150000.50»)..</param>
-        /// <param name="unitPrice">Precio unitario SIN impuestos..</param>
+        /// <param name="quantity">Número o texto decimal con punto («150000.50»). (required).</param>
+        /// <param name="unitPrice">Precio unitario SIN impuestos. (required).</param>
         /// <param name="taxes">Impuestos de la línea: {code, rate} porcentual, {code: \&quot;01\&quot;, excluded: true} o nominal {code, unit_amount, unit?, quantity?}..</param>
         /// <param name="discounts">discounts.</param>
         /// <param name="charges">charges.</param>
@@ -50,19 +85,35 @@ namespace Trevol.Generado.Model
         /// <param name="model">model.</param>
         /// <param name="aiu">AIU (solo con &#x60;operation_type&#x60; \&quot;09\&quot;): \&quot;A\&quot; administración, \&quot;I\&quot; imprevistos, \&quot;U\&quot; utilidad. Solo en facturas..</param>
         /// <param name="aiuContract">El objeto del contrato AIU: solo en la línea A, y obligatorio en ella. Solo en facturas..</param>
-        /// <param name="income">Mandatos (11): \&quot;own\&quot; (por defecto) o \&quot;third_party\&quot; (con &#x60;mandator&#x60;). Solo en facturas. Valores conocidos: &#x60;own&#x60;, &#x60;third_party&#x60;..</param>
+        /// <param name="income">Mandatos (11): \&quot;own\&quot; (por defecto) o \&quot;third_party\&quot; (con &#x60;mandator&#x60;). Solo en facturas..</param>
         /// <param name="mandator">El mandante de un ingreso para terceros. Solo en facturas..</param>
         /// <param name="consignment">La remesa del RNDC (transporte de carga, 12). Solo en facturas..</param>
         /// <param name="notary">Matrícula inmobiliaria y valor comercial (notarios, 14). Solo en facturas..</param>
         /// <param name="properties">Propiedades libres de la línea (hasta 20; no en el transporte de carga). Solo en facturas..</param>
-        public Item(string productId = default, string code = default, string description = default, string unit = default, string quantity = default, string unitPrice = default, List<ItemTax> taxes = default, List<ItemAllowance> discounts = default, List<ItemAllowance> charges = default, List<ItemWithholding> withholdings = default, FreeOfCharge freeOfCharge = default, StandardCode standardCode = default, string brand = default, string model = default, string aiu = default, string aiuContract = default, string income = default, ItemMandator mandator = default, ItemConsignment consignment = default, ItemNotary notary = default, List<ItemProperty> properties = default)
+        /// <param name="vat">Atajo del IVA: &#x60;\&quot;vat\&quot;: 19&#x60; es lo mismo que &#x60;\&quot;taxes\&quot;: [{\&quot;code\&quot;: \&quot;01\&quot;, \&quot;rate\&quot;: 19}]&#x60; (19, 5 o 0). Se suma a los demás impuestos de &#x60;taxes&#x60;; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en &#x60;taxes&#x60;..</param>
+        public Item(string productId = default, string code = default, string description = default, string unit = default, string quantity = default, string unitPrice = default, List<ItemTax> taxes = default, List<ItemAllowance> discounts = default, List<ItemAllowance> charges = default, List<ItemWithholding> withholdings = default, FreeOfCharge freeOfCharge = default, StandardCode standardCode = default, string brand = default, string model = default, string aiu = default, string aiuContract = default, IncomeEnum? income = default, ItemMandator mandator = default, ItemConsignment consignment = default, ItemNotary notary = default, List<ItemProperty> properties = default, string vat = default)
         {
+            // to ensure "description" is required (not null)
+            if (description == null)
+            {
+                throw new ArgumentNullException("description is a required property for Item and cannot be null");
+            }
+            this.Description = description;
+            // to ensure "quantity" is required (not null)
+            if (quantity == null)
+            {
+                throw new ArgumentNullException("quantity is a required property for Item and cannot be null");
+            }
+            this.Quantity = quantity;
+            // to ensure "unitPrice" is required (not null)
+            if (unitPrice == null)
+            {
+                throw new ArgumentNullException("unitPrice is a required property for Item and cannot be null");
+            }
+            this.UnitPrice = unitPrice;
             this.ProductId = productId;
             this.Code = code;
-            this.Description = description;
             this.Unit = unit;
-            this.Quantity = quantity;
-            this.UnitPrice = unitPrice;
             this.Taxes = taxes;
             this.Discounts = discounts;
             this.Charges = charges;
@@ -78,6 +129,7 @@ namespace Trevol.Generado.Model
             this.Consignment = consignment;
             this.Notary = notary;
             this.Properties = properties;
+            this.Vat = vat;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -98,7 +150,7 @@ namespace Trevol.Generado.Model
         /// <summary>
         /// Gets or Sets Description
         /// </summary>
-        [DataMember(Name = "description", EmitDefaultValue = false)]
+        [DataMember(Name = "description", IsRequired = true, EmitDefaultValue = true)]
         public string Description { get; set; }
 
         /// <summary>
@@ -112,14 +164,14 @@ namespace Trevol.Generado.Model
         /// Número o texto decimal con punto («150000.50»).
         /// </summary>
         /// <value>Número o texto decimal con punto («150000.50»).</value>
-        [DataMember(Name = "quantity", EmitDefaultValue = false)]
+        [DataMember(Name = "quantity", IsRequired = true, EmitDefaultValue = true)]
         public string Quantity { get; set; }
 
         /// <summary>
         /// Precio unitario SIN impuestos.
         /// </summary>
         /// <value>Precio unitario SIN impuestos.</value>
-        [DataMember(Name = "unit_price", EmitDefaultValue = false)]
+        [DataMember(Name = "unit_price", IsRequired = true, EmitDefaultValue = true)]
         public string UnitPrice { get; set; }
 
         /// <summary>
@@ -187,13 +239,6 @@ namespace Trevol.Generado.Model
         public string AiuContract { get; set; }
 
         /// <summary>
-        /// Mandatos (11): \&quot;own\&quot; (por defecto) o \&quot;third_party\&quot; (con &#x60;mandator&#x60;). Solo en facturas. Valores conocidos: &#x60;own&#x60;, &#x60;third_party&#x60;.
-        /// </summary>
-        /// <value>Mandatos (11): \&quot;own\&quot; (por defecto) o \&quot;third_party\&quot; (con &#x60;mandator&#x60;). Solo en facturas. Valores conocidos: &#x60;own&#x60;, &#x60;third_party&#x60;.</value>
-        [DataMember(Name = "income", EmitDefaultValue = false)]
-        public string Income { get; set; }
-
-        /// <summary>
         /// El mandante de un ingreso para terceros. Solo en facturas.
         /// </summary>
         /// <value>El mandante de un ingreso para terceros. Solo en facturas.</value>
@@ -220,6 +265,13 @@ namespace Trevol.Generado.Model
         /// <value>Propiedades libres de la línea (hasta 20; no en el transporte de carga). Solo en facturas.</value>
         [DataMember(Name = "properties", EmitDefaultValue = false)]
         public List<ItemProperty> Properties { get; set; }
+
+        /// <summary>
+        /// Atajo del IVA: &#x60;\&quot;vat\&quot;: 19&#x60; es lo mismo que &#x60;\&quot;taxes\&quot;: [{\&quot;code\&quot;: \&quot;01\&quot;, \&quot;rate\&quot;: 19}]&#x60; (19, 5 o 0). Se suma a los demás impuestos de &#x60;taxes&#x60;; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en &#x60;taxes&#x60;.
+        /// </summary>
+        /// <value>Atajo del IVA: &#x60;\&quot;vat\&quot;: 19&#x60; es lo mismo que &#x60;\&quot;taxes\&quot;: [{\&quot;code\&quot;: \&quot;01\&quot;, \&quot;rate\&quot;: 19}]&#x60; (19, 5 o 0). Se suma a los demás impuestos de &#x60;taxes&#x60;; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en &#x60;taxes&#x60;.</value>
+        [DataMember(Name = "vat", EmitDefaultValue = false)]
+        public string Vat { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -256,6 +308,7 @@ namespace Trevol.Generado.Model
             sb.Append("  Consignment: ").Append(Consignment).Append("\n");
             sb.Append("  Notary: ").Append(Notary).Append("\n");
             sb.Append("  Properties: ").Append(Properties).Append("\n");
+            sb.Append("  Vat: ").Append(Vat).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

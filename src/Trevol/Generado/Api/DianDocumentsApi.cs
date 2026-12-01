@@ -28,6 +28,106 @@ namespace Trevol.Generado.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Aceptar una factura recibida (033)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 033 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <returns>RadianEvent</returns>
+        RadianEvent AcceptDianDocument(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default);
+
+        /// <summary>
+        /// Aceptar una factura recibida (033)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 033 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <returns>ApiResponse of RadianEvent</returns>
+        ApiResponse<RadianEvent> AcceptDianDocumentWithHttpInfo(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default);
+        /// <summary>
+        /// Acusar recibo de una factura recibida (030)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 030 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <returns>RadianEvent</returns>
+        RadianEvent AcknowledgeDianDocument(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default);
+
+        /// <summary>
+        /// Acusar recibo de una factura recibida (030)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 030 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <returns>ApiResponse of RadianEvent</returns>
+        ApiResponse<RadianEvent> AcknowledgeDianDocumentWithHttpInfo(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default);
+        /// <summary>
+        /// Reclamar una factura recibida (031)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 031 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="radianClaimInput"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <returns>RadianEvent</returns>
+        RadianEvent ClaimDianDocument(string id, RadianClaimInput radianClaimInput, string? idempotencyKey = default);
+
+        /// <summary>
+        /// Reclamar una factura recibida (031)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 031 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="radianClaimInput"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <returns>ApiResponse of RadianEvent</returns>
+        ApiResponse<RadianEvent> ClaimDianDocumentWithHttpInfo(string id, RadianClaimInput radianClaimInput, string? idempotencyKey = default);
+        /// <summary>
+        /// Confirmar el recibo del bien o servicio (032)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 032 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <returns>RadianEvent</returns>
+        RadianEvent ConfirmDianDocumentReceipt(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default);
+
+        /// <summary>
+        /// Confirmar el recibo del bien o servicio (032)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 032 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <returns>ApiResponse of RadianEvent</returns>
+        ApiResponse<RadianEvent> ConfirmDianDocumentReceiptWithHttpInfo(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default);
+        /// <summary>
         /// Bajar el PDF de la DIAN de un documento
         /// </summary>
         /// <remarks>
@@ -155,6 +255,114 @@ namespace Trevol.Generado.Api
     public interface IDianDocumentsApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// Aceptar una factura recibida (033)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 033 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RadianEvent</returns>
+        System.Threading.Tasks.Task<RadianEvent> AcceptDianDocumentAsync(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Aceptar una factura recibida (033)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 033 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RadianEvent)</returns>
+        System.Threading.Tasks.Task<ApiResponse<RadianEvent>> AcceptDianDocumentWithHttpInfoAsync(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Acusar recibo de una factura recibida (030)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 030 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RadianEvent</returns>
+        System.Threading.Tasks.Task<RadianEvent> AcknowledgeDianDocumentAsync(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Acusar recibo de una factura recibida (030)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 030 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RadianEvent)</returns>
+        System.Threading.Tasks.Task<ApiResponse<RadianEvent>> AcknowledgeDianDocumentWithHttpInfoAsync(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Reclamar una factura recibida (031)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 031 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="radianClaimInput"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RadianEvent</returns>
+        System.Threading.Tasks.Task<RadianEvent> ClaimDianDocumentAsync(string id, RadianClaimInput radianClaimInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Reclamar una factura recibida (031)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 031 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="radianClaimInput"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RadianEvent)</returns>
+        System.Threading.Tasks.Task<ApiResponse<RadianEvent>> ClaimDianDocumentWithHttpInfoAsync(string id, RadianClaimInput radianClaimInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Confirmar el recibo del bien o servicio (032)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 032 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RadianEvent</returns>
+        System.Threading.Tasks.Task<RadianEvent> ConfirmDianDocumentReceiptAsync(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Confirmar el recibo del bien o servicio (032)
+        /// </summary>
+        /// <remarks>
+        /// Envía el evento 032 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </remarks>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RadianEvent)</returns>
+        System.Threading.Tasks.Task<ApiResponse<RadianEvent>> ConfirmDianDocumentReceiptWithHttpInfoAsync(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Bajar el PDF de la DIAN de un documento
         /// </summary>
@@ -495,6 +703,610 @@ namespace Trevol.Generado.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        /// Aceptar una factura recibida (033) Envía el evento 033 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <returns>RadianEvent</returns>
+        public RadianEvent AcceptDianDocument(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default)
+        {
+            Trevol.Generado.Client.ApiResponse<RadianEvent> localVarResponse = AcceptDianDocumentWithHttpInfo(id, idempotencyKey, radianActionInput);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Aceptar una factura recibida (033) Envía el evento 033 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <returns>ApiResponse of RadianEvent</returns>
+        public Trevol.Generado.Client.ApiResponse<RadianEvent> AcceptDianDocumentWithHttpInfo(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'id' when calling DianDocumentsApi->AcceptDianDocument");
+
+            Trevol.Generado.Client.RequestOptions localVarRequestOptions = new Trevol.Generado.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = Trevol.Generado.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Trevol.Generado.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", Trevol.Generado.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Trevol.Generado.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = radianActionInput;
+
+            // authentication (llave) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<RadianEvent>("/dian_documents/{id}/accept", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AcceptDianDocument", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Aceptar una factura recibida (033) Envía el evento 033 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RadianEvent</returns>
+        public async System.Threading.Tasks.Task<RadianEvent> AcceptDianDocumentAsync(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Trevol.Generado.Client.ApiResponse<RadianEvent> localVarResponse = await AcceptDianDocumentWithHttpInfoAsync(id, idempotencyKey, radianActionInput, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Aceptar una factura recibida (033) Envía el evento 033 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RadianEvent)</returns>
+        public async System.Threading.Tasks.Task<Trevol.Generado.Client.ApiResponse<RadianEvent>> AcceptDianDocumentWithHttpInfoAsync(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'id' when calling DianDocumentsApi->AcceptDianDocument");
+
+
+            Trevol.Generado.Client.RequestOptions localVarRequestOptions = new Trevol.Generado.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+
+            var localVarContentType = Trevol.Generado.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Trevol.Generado.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", Trevol.Generado.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Trevol.Generado.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = radianActionInput;
+
+            // authentication (llave) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<RadianEvent>("/dian_documents/{id}/accept", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AcceptDianDocument", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Acusar recibo de una factura recibida (030) Envía el evento 030 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <returns>RadianEvent</returns>
+        public RadianEvent AcknowledgeDianDocument(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default)
+        {
+            Trevol.Generado.Client.ApiResponse<RadianEvent> localVarResponse = AcknowledgeDianDocumentWithHttpInfo(id, idempotencyKey, radianActionInput);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Acusar recibo de una factura recibida (030) Envía el evento 030 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <returns>ApiResponse of RadianEvent</returns>
+        public Trevol.Generado.Client.ApiResponse<RadianEvent> AcknowledgeDianDocumentWithHttpInfo(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'id' when calling DianDocumentsApi->AcknowledgeDianDocument");
+
+            Trevol.Generado.Client.RequestOptions localVarRequestOptions = new Trevol.Generado.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = Trevol.Generado.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Trevol.Generado.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", Trevol.Generado.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Trevol.Generado.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = radianActionInput;
+
+            // authentication (llave) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<RadianEvent>("/dian_documents/{id}/acknowledge", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AcknowledgeDianDocument", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Acusar recibo de una factura recibida (030) Envía el evento 030 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RadianEvent</returns>
+        public async System.Threading.Tasks.Task<RadianEvent> AcknowledgeDianDocumentAsync(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Trevol.Generado.Client.ApiResponse<RadianEvent> localVarResponse = await AcknowledgeDianDocumentWithHttpInfoAsync(id, idempotencyKey, radianActionInput, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Acusar recibo de una factura recibida (030) Envía el evento 030 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RadianEvent)</returns>
+        public async System.Threading.Tasks.Task<Trevol.Generado.Client.ApiResponse<RadianEvent>> AcknowledgeDianDocumentWithHttpInfoAsync(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'id' when calling DianDocumentsApi->AcknowledgeDianDocument");
+
+
+            Trevol.Generado.Client.RequestOptions localVarRequestOptions = new Trevol.Generado.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+
+            var localVarContentType = Trevol.Generado.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Trevol.Generado.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", Trevol.Generado.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Trevol.Generado.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = radianActionInput;
+
+            // authentication (llave) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<RadianEvent>("/dian_documents/{id}/acknowledge", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AcknowledgeDianDocument", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Reclamar una factura recibida (031) Envía el evento 031 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="radianClaimInput"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <returns>RadianEvent</returns>
+        public RadianEvent ClaimDianDocument(string id, RadianClaimInput radianClaimInput, string? idempotencyKey = default)
+        {
+            Trevol.Generado.Client.ApiResponse<RadianEvent> localVarResponse = ClaimDianDocumentWithHttpInfo(id, radianClaimInput, idempotencyKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Reclamar una factura recibida (031) Envía el evento 031 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="radianClaimInput"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <returns>ApiResponse of RadianEvent</returns>
+        public Trevol.Generado.Client.ApiResponse<RadianEvent> ClaimDianDocumentWithHttpInfo(string id, RadianClaimInput radianClaimInput, string? idempotencyKey = default)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'id' when calling DianDocumentsApi->ClaimDianDocument");
+
+            // verify the required parameter 'radianClaimInput' is set
+            if (radianClaimInput == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'radianClaimInput' when calling DianDocumentsApi->ClaimDianDocument");
+
+            Trevol.Generado.Client.RequestOptions localVarRequestOptions = new Trevol.Generado.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = Trevol.Generado.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Trevol.Generado.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", Trevol.Generado.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Trevol.Generado.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = radianClaimInput;
+
+            // authentication (llave) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<RadianEvent>("/dian_documents/{id}/claim", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ClaimDianDocument", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Reclamar una factura recibida (031) Envía el evento 031 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="radianClaimInput"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RadianEvent</returns>
+        public async System.Threading.Tasks.Task<RadianEvent> ClaimDianDocumentAsync(string id, RadianClaimInput radianClaimInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Trevol.Generado.Client.ApiResponse<RadianEvent> localVarResponse = await ClaimDianDocumentWithHttpInfoAsync(id, radianClaimInput, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Reclamar una factura recibida (031) Envía el evento 031 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="radianClaimInput"></param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RadianEvent)</returns>
+        public async System.Threading.Tasks.Task<Trevol.Generado.Client.ApiResponse<RadianEvent>> ClaimDianDocumentWithHttpInfoAsync(string id, RadianClaimInput radianClaimInput, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'id' when calling DianDocumentsApi->ClaimDianDocument");
+
+            // verify the required parameter 'radianClaimInput' is set
+            if (radianClaimInput == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'radianClaimInput' when calling DianDocumentsApi->ClaimDianDocument");
+
+
+            Trevol.Generado.Client.RequestOptions localVarRequestOptions = new Trevol.Generado.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+
+            var localVarContentType = Trevol.Generado.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Trevol.Generado.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", Trevol.Generado.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Trevol.Generado.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = radianClaimInput;
+
+            // authentication (llave) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<RadianEvent>("/dian_documents/{id}/claim", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ClaimDianDocument", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Confirmar el recibo del bien o servicio (032) Envía el evento 032 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <returns>RadianEvent</returns>
+        public RadianEvent ConfirmDianDocumentReceipt(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default)
+        {
+            Trevol.Generado.Client.ApiResponse<RadianEvent> localVarResponse = ConfirmDianDocumentReceiptWithHttpInfo(id, idempotencyKey, radianActionInput);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Confirmar el recibo del bien o servicio (032) Envía el evento 032 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <returns>ApiResponse of RadianEvent</returns>
+        public Trevol.Generado.Client.ApiResponse<RadianEvent> ConfirmDianDocumentReceiptWithHttpInfo(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'id' when calling DianDocumentsApi->ConfirmDianDocumentReceipt");
+
+            Trevol.Generado.Client.RequestOptions localVarRequestOptions = new Trevol.Generado.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = Trevol.Generado.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Trevol.Generado.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", Trevol.Generado.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Trevol.Generado.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = radianActionInput;
+
+            // authentication (llave) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<RadianEvent>("/dian_documents/{id}/confirm_receipt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ConfirmDianDocumentReceipt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Confirmar el recibo del bien o servicio (032) Envía el evento 032 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RadianEvent</returns>
+        public async System.Threading.Tasks.Task<RadianEvent> ConfirmDianDocumentReceiptAsync(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Trevol.Generado.Client.ApiResponse<RadianEvent> localVarResponse = await ConfirmDianDocumentReceiptWithHttpInfoAsync(id, idempotencyKey, radianActionInput, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Confirmar el recibo del bien o servicio (032) Envía el evento 032 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+        /// </summary>
+        /// <exception cref="Trevol.Generado.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">El id del documento recibido (&#x60;ddoc_…&#x60;).</param>
+        /// <param name="idempotencyKey">Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)</param>
+        /// <param name="radianActionInput"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RadianEvent)</returns>
+        public async System.Threading.Tasks.Task<Trevol.Generado.Client.ApiResponse<RadianEvent>> ConfirmDianDocumentReceiptWithHttpInfoAsync(string id, string? idempotencyKey = default, RadianActionInput? radianActionInput = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new Trevol.Generado.Client.ApiException(400, "Missing required parameter 'id' when calling DianDocumentsApi->ConfirmDianDocumentReceipt");
+
+
+            Trevol.Generado.Client.RequestOptions localVarRequestOptions = new Trevol.Generado.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+
+            var localVarContentType = Trevol.Generado.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Trevol.Generado.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("id", Trevol.Generado.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Trevol.Generado.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = radianActionInput;
+
+            // authentication (llave) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<RadianEvent>("/dian_documents/{id}/confirm_receipt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ConfirmDianDocumentReceipt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>

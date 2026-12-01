@@ -53,7 +53,8 @@ namespace Trevol.Generado.Model
         /// <param name="withholdings">Las practica la empresa al vendedor: 05 ReteIVA (15 o 100 %) o 06 ReteRenta. No restan del total a pagar..</param>
         /// <param name="standardCode">standardCode.</param>
         /// <param name="purchaseDate">Fecha de la compra. Obligatoria en el acumulado semanal (entre 6 días antes de hoy y hoy); por operación no se informa..</param>
-        public SupportItem(string code = default, string description = default, string unit = default, string quantity = default, string unitPrice = default, List<SupportItemTax> taxes = default, List<ItemAllowance> discounts = default, List<SupportItemCharge> charges = default, List<SupportItemWithholding> withholdings = default, StandardCode standardCode = default, DateTimeOffset purchaseDate = default)
+        /// <param name="vat">Atajo del IVA: &#x60;\&quot;vat\&quot;: 19&#x60; es lo mismo que &#x60;\&quot;taxes\&quot;: [{\&quot;code\&quot;: \&quot;01\&quot;, \&quot;rate\&quot;: 19}]&#x60; (19, 5 o 0). Se suma a los demás impuestos de &#x60;taxes&#x60;; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en &#x60;taxes&#x60;..</param>
+        public SupportItem(string code = default, string description = default, string unit = default, string quantity = default, string unitPrice = default, List<SupportItemTax> taxes = default, List<ItemAllowance> discounts = default, List<SupportItemCharge> charges = default, List<SupportItemWithholding> withholdings = default, StandardCode standardCode = default, DateTimeOffset purchaseDate = default, string vat = default)
         {
             // to ensure "description" is required (not null)
             if (description == null)
@@ -81,6 +82,7 @@ namespace Trevol.Generado.Model
             this.Withholdings = withholdings;
             this.StandardCode = standardCode;
             this.PurchaseDate = purchaseDate;
+            this.Vat = vat;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -160,6 +162,13 @@ namespace Trevol.Generado.Model
         public DateTimeOffset PurchaseDate { get; set; }
 
         /// <summary>
+        /// Atajo del IVA: &#x60;\&quot;vat\&quot;: 19&#x60; es lo mismo que &#x60;\&quot;taxes\&quot;: [{\&quot;code\&quot;: \&quot;01\&quot;, \&quot;rate\&quot;: 19}]&#x60; (19, 5 o 0). Se suma a los demás impuestos de &#x60;taxes&#x60;; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en &#x60;taxes&#x60;.
+        /// </summary>
+        /// <value>Atajo del IVA: &#x60;\&quot;vat\&quot;: 19&#x60; es lo mismo que &#x60;\&quot;taxes\&quot;: [{\&quot;code\&quot;: \&quot;01\&quot;, \&quot;rate\&quot;: 19}]&#x60; (19, 5 o 0). Se suma a los demás impuestos de &#x60;taxes&#x60;; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en &#x60;taxes&#x60;.</value>
+        [DataMember(Name = "vat", EmitDefaultValue = false)]
+        public string Vat { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -184,6 +193,7 @@ namespace Trevol.Generado.Model
             sb.Append("  Withholdings: ").Append(Withholdings).Append("\n");
             sb.Append("  StandardCode: ").Append(StandardCode).Append("\n");
             sb.Append("  PurchaseDate: ").Append(PurchaseDate).Append("\n");
+            sb.Append("  Vat: ").Append(Vat).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

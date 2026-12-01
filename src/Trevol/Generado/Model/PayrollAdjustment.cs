@@ -66,7 +66,8 @@ namespace Trevol.Generado.Model
         /// <param name="files">Qué archivos hay (…/xml, …/zip, …/dian_response). No hay PDF..</param>
         /// <param name="createdAt">createdAt.</param>
         /// <param name="updatedAt">updatedAt.</param>
-        public PayrollAdjustment(string id = default, string varObject = default, string varEnvironment = default, string status = default, string number = default, string prefix = default, string externalId = default, string origin = default, string cune = default, string qr = default, DateTimeOffset? issuedAt = default, string submission = default, string type = default, PayrollReference predecessor = default, PayrollPeriod period = default, string payPeriod = default, string currency = default, string exchangeRate = default, List<string> notes = default, PayrollEmployee employee = default, PayrollPayment payment = default, List<DateTimeOffset> paymentDates = default, PayrollEarnings earnings = default, PayrollDeductions deductions = default, string rounding = default, PayrollPlace generationPlace = default, PayrollEmployer employer = default, PayrollTotals totals = default, DianResult dian = default, PayrollFiles files = default, DateTimeOffset createdAt = default, DateTimeOffset? updatedAt = default)
+        /// <param name="fileUrls">La URL de cada archivo (la misma ruta &#x60;GET …/{id}/{archivo}&#x60;, con tu llave), o &#x60;null&#x60; mientras la DIAN no lo valida..</param>
+        public PayrollAdjustment(string id = default, string varObject = default, string varEnvironment = default, string status = default, string number = default, string prefix = default, string externalId = default, string origin = default, string cune = default, string qr = default, DateTimeOffset? issuedAt = default, string submission = default, string type = default, PayrollReference predecessor = default, PayrollPeriod period = default, string payPeriod = default, string currency = default, string exchangeRate = default, List<string> notes = default, PayrollEmployee employee = default, PayrollPayment payment = default, List<DateTimeOffset> paymentDates = default, PayrollEarnings earnings = default, PayrollDeductions deductions = default, string rounding = default, PayrollPlace generationPlace = default, PayrollEmployer employer = default, PayrollTotals totals = default, DianResult dian = default, PayrollFiles files = default, DateTimeOffset createdAt = default, DateTimeOffset? updatedAt = default, PayrollFileUrls fileUrls = default)
         {
             this.Id = id;
             this.Object = varObject;
@@ -100,6 +101,7 @@ namespace Trevol.Generado.Model
             this.Files = files;
             this.CreatedAt = createdAt;
             this.UpdatedAt = updatedAt;
+            this.FileUrls = fileUrls;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -308,6 +310,13 @@ namespace Trevol.Generado.Model
         public DateTimeOffset? UpdatedAt { get; set; }
 
         /// <summary>
+        /// La URL de cada archivo (la misma ruta &#x60;GET …/{id}/{archivo}&#x60;, con tu llave), o &#x60;null&#x60; mientras la DIAN no lo valida.
+        /// </summary>
+        /// <value>La URL de cada archivo (la misma ruta &#x60;GET …/{id}/{archivo}&#x60;, con tu llave), o &#x60;null&#x60; mientras la DIAN no lo valida.</value>
+        [DataMember(Name = "file_urls", EmitDefaultValue = false)]
+        public PayrollFileUrls FileUrls { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -353,6 +362,7 @@ namespace Trevol.Generado.Model
             sb.Append("  Files: ").Append(Files).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
+            sb.Append("  FileUrls: ").Append(FileUrls).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
